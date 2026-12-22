@@ -17,7 +17,7 @@ LendLoop is a tool-lending board for a neighborhood. Neighbors list tools, ask t
   <a href="https://www.docker.com"><img src="https://cdn.simpleicons.org/docker" height="28" alt="Docker"></a>
 </p>
 
-![Public page with the tagline, the sign-in button and the available tools](docs/images/home.webp)
+![Public page with the tagline, the sign-in button and example loan cards](docs/images/home.webp)
 
 | Browse tools                                                 | Incoming requests with automation activity                                                    |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
