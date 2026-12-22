@@ -1,4 +1,5 @@
 import { ClerkProvider } from "@clerk/nextjs"
+import { shadcn } from "@clerk/ui/themes"
 import type { Metadata } from "next"
 import { Geist_Mono, Instrument_Sans } from "next/font/google"
 import type { ReactNode } from "react"
@@ -38,7 +39,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       )}
     >
       <body>
-        <ClerkProvider>
+        <ClerkProvider
+          appearance={{ theme: shadcn }}
+          signInFallbackRedirectUrl="/tools"
+          signUpFallbackRedirectUrl="/tools"
+        >
           <AuthProvider>
             <ThemeProvider>
               <Toaster>
