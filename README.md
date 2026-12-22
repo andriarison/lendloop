@@ -110,7 +110,16 @@ cp n8n/.env.example n8n/.env
 
 1. Create an application in the [Clerk dashboard](https://dashboard.clerk.com).
 2. Activate the [Convex integration](https://dashboard.clerk.com/apps/setup/convex) and copy the Frontend API URL.
-3. Add both API keys to `.env.local`, as shown in [`.env.example`](.env.example).
+3. In **Sessions** > **Customize session token**, add the two claims Convex needs to address notifications. Keep any claim already there:
+
+   ```json
+   {
+     "email": "{{user.primary_email_address}}",
+     "name": "{{user.full_name}}"
+   }
+   ```
+
+4. Add both API keys to `.env.local`, as shown in [`.env.example`](.env.example).
 
 ### 3. Start Convex
 
