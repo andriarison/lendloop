@@ -1,13 +1,14 @@
 "use client"
 
-import { UserButton } from "@clerk/nextjs"
+import { useAuth, UserButton } from "@clerk/nextjs"
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react"
-import { Authenticated, Unauthenticated } from "convex/react"
 import Link from "next/link"
 
 import { SignInAction } from "@/features/auth/sign-in-action"
 
 export function SiteHeader() {
+  const { isLoaded, isSignedIn } = useAuth()
+
   return (
     <header className="border-b">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
@@ -19,12 +20,8 @@ export function SiteHeader() {
           />
           LendLoop
         </Link>
-        <Unauthenticated>
-          <SignInAction>Sign in</SignInAction>
-        </Unauthenticated>
-        <Authenticated>
-          <UserButton />
-        </Authenticated>
+        {isLoaded &&
+          (isSignedIn ? <UserButton /> : <SignInAction>Sign in</SignInAction>)}
       </div>
     </header>
   )

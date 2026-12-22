@@ -12,7 +12,11 @@ type SignInActionProps = {
 
 export function SignInAction({ children, size }: SignInActionProps) {
   return (
-    <SignInButton mode="modal" forceRedirectUrl="/tools">
+    <SignInButton
+      mode="modal"
+      forceRedirectUrl="/tools"
+      signUpForceRedirectUrl="/tools"
+    >
       <Button size={size}>{children}</Button>
     </SignInButton>
   )

@@ -1,5 +1,6 @@
 "use client"
 
+import { useAuth } from "@clerk/nextjs"
 import { UserCircleIcon } from "@phosphor-icons/react"
 import { useConvexAuth, useMutation } from "convex/react"
 import { type ReactNode, useEffect, useState } from "react"
@@ -13,6 +14,7 @@ import { SignInAction } from "./sign-in-action"
 import { useCurrentUser } from "./use-current-user"
 
 export function MemberGate({ children }: { children: ReactNode }) {
+  const { isSignedIn } = useAuth()
   const { isAuthenticated, isLoading } = useConvexAuth()
   const ensureCurrent = useMutation(api.users.ensureCurrent)
   const user = useCurrentUser()
@@ -31,6 +33,15 @@ export function MemberGate({ children }: { children: ReactNode }) {
         icon={UserCircleIcon}
         title="Unable to open your account"
         description={error}
+      />
+    )
+  }
+  if (isSignedIn && !isLoading && !isAuthenticated) {
+    return (
+      <EmptyState
+        icon={UserCircleIcon}
+        title="Unable to confirm your session"
+        description="Reload the page. If this continues, check that the Convex integration is active in Clerk."
       />
     )
   }
