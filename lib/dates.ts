@@ -11,5 +11,8 @@ export function getToday(): string {
 }
 
 export function formatDateRange(startDate: string, endDate: string): string {
-  return dayFormatter.formatRange(new Date(startDate), new Date(endDate))
+  // Node and browsers put different spaces around the dash, which breaks hydration.
+  return dayFormatter
+    .formatRange(new Date(startDate), new Date(endDate))
+    .replace(/\s*–\s*/u, " – ")
 }
