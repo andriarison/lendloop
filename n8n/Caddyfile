@@ -1,0 +1,9 @@
+# Only the signed webhook is public. The n8n editor stays on the server.
+{$N8N_DOMAIN} {
+	handle /webhook/loan-events {
+		reverse_proxy n8n:5678
+	}
+	handle {
+		respond 404
+	}
+}

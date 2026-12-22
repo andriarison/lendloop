@@ -169,6 +169,10 @@ bunx convex run users:setRole '{"email":"admin+clerk_test@example.com","role":"a
 bunx convex run seed:run '{"overdueBorrowerEmail":"borrower+clerk_test@example.com"}'
 ```
 
+### Put it online
+
+[`docs/deployment.md`](docs/deployment.md) covers Vercel, Convex, Clerk and n8n in production.
+
 ### Environment variables
 
 | Name                                | Where                 | Purpose                                         |
@@ -177,6 +181,9 @@ bunx convex run seed:run '{"overdueBorrowerEmail":"borrower+clerk_test@example.c
 | `NEXT_PUBLIC_SITE_URL`              | `.env.local`, host    | Public address, for canonical links and sitemap |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `.env.local`          | Clerk key for the browser                       |
 | `CLERK_SECRET_KEY`                  | `.env.local`          | Clerk key for the Next.js server                |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL`     | `.env.local`, host    | Sends visitors to `/sign-in`                    |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL`     | `.env.local`, host    | Sends visitors to `/sign-up`                    |
+| `CONVEX_DEPLOY_KEY`                 | Host only             | Lets the production build update Convex         |
 | `CLERK_JWT_ISSUER_DOMAIN`           | Convex                | Accepts only tokens from your Clerk application |
 | `N8N_WEBHOOK_URL`                   | Convex                | Address of the loan events workflow             |
 | `CONVEX_TO_N8N_SECRET`              | Convex and `n8n/.env` | Signs events sent to n8n                        |
