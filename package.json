@@ -1,15 +1,27 @@
 {
   "name": "lendloop",
-  "version": "0.0.1",
-  "type": "module",
+  "version": "0.1.0",
   "private": true,
+  "description": "A neighbourhood tool-lending board with signed, idempotent n8n automations.",
+  "type": "module",
+  "packageManager": "bun@1.4.0",
+  "engines": {
+    "node": ">=22",
+    "bun": ">=1.4"
+  },
   "scripts": {
     "dev": "next dev",
+    "dev:backend": "convex dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint --cache --cache-location .next/cache/eslint/ --max-warnings 0 .",
+    "lint:fix": "bun run lint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "bun run --parallel format:check lint typecheck test"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -1,7 +1,9 @@
-dist/
 node_modules/
 .next/
-.turbo/
 coverage/
-pnpm-lock.yaml
-.pnpm-store/
+bun.lock
+skills-lock.json
+convex/_generated/
+components/ui/
+.agents/
+.claude/
