@@ -79,6 +79,26 @@ export async function assertRangeIsFree(
   }
 }
 
+export async function assertNotAlreadyRequested(
+  ctx: QueryCtx,
+  toolId: Id<"tools">,
+  borrowerId: Id<"users">,
+  range: DateRange
+): Promise<void> {
+  const pendingLoans = await ctx.db
+    .query("loans")
+    .withIndex("by_tool_and_status", (q) =>
+      q.eq("toolId", toolId).eq("status", "pending")
+    )
+    .take(MAX_ROWS_PER_QUERY)
+  const isRepeated = pendingLoans.some(
+    (loan) => loan.borrowerId === borrowerId && rangesOverlap(loan, range)
+  )
+  if (isRepeated) {
+    fail("CONFLICT", "You already asked for this tool on those dates.")
+  }
+}
+
 export async function changeLoanStatus(
   ctx: MutationCtx,
   loan: Doc<"loans">,

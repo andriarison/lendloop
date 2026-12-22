@@ -6,6 +6,7 @@ import { requireAdmin, requireUser } from "./model/auth"
 import { toIsoDate } from "./model/dates"
 import { fail } from "./model/errors"
 import {
+  assertNotAlreadyRequested,
   assertRangeIsFree,
   assertValidRange,
   changeLoanStatus,
@@ -30,6 +31,7 @@ export const request = mutation({
     const range = { startDate, endDate }
     assertValidRange(range, today)
     await assertRangeIsFree(ctx, toolId, range, today)
+    await assertNotAlreadyRequested(ctx, toolId, borrower._id, range)
 
     const loanId = await ctx.db.insert("loans", {
       ...range,

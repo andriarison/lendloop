@@ -36,6 +36,13 @@ describe("requesting a loan", () => {
     await expect(requestLoan(FOLLOWING)).resolves.toBeDefined()
   })
 
+  it("refuses a repeated request but keeps other borrowers free to ask", async () => {
+    const { requestLoan, stranger } = await createNeighborhood()
+    await requestLoan()
+    await expectRefusal(requestLoan(OVERLAPPING), "CONFLICT")
+    await expect(requestLoan(OVERLAPPING, stranger)).resolves.toBeDefined()
+  })
+
   it("treats an overdue tool as booked until it is returned", async () => {
     const { lender, requestLoan, approveLoan, makeOverdue } =
       await createNeighborhood()
@@ -128,8 +135,7 @@ describe("status transitions", () => {
   })
 
   it("declines pending requests when the tool is removed", async () => {
-    const { lender, borrower, toolId, requestLoan } =
-      await createNeighborhood()
+    const { lender, borrower, toolId, requestLoan } = await createNeighborhood()
     await requestLoan()
     await lender.mutation(api.tools.remove, { toolId })
     const [loan] = await borrower.query(api.loans.listMine, {})

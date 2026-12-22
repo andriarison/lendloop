@@ -18,7 +18,7 @@ describe("signed-out visitors", () => {
     expect(tools).toEqual([{ name: DRILL.name, category: DRILL.category }])
   })
 
-  it("cannot list, request or browse the full catalogue", async () => {
+  it("cannot list, request or browse the full catalog", async () => {
     const { t, toolId } = await createNeighborhood()
     await expectRefusal(
       t.query(api.tools.list, { today: TODAY }),
@@ -115,7 +115,7 @@ describe("admin functions", () => {
   })
 })
 
-describe("data minimisation", () => {
+describe("data minimization", () => {
   it("never sends an email address to the browser", async () => {
     const { lender, borrower, admin, requestLoan } = await createNeighborhood()
     await requestLoan()
