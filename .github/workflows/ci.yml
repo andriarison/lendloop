@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: ["format:check", lint, typecheck, build]
+        task: ["format:check", lint, typecheck, test, build]
     env:
       # Placeholders: the build only needs well-formed values, never real keys.
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2kuY2xlcmsuYWNjb3VudHMuZGV2JA
