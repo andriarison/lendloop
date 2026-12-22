@@ -1,0 +1,113 @@
+.stage {
+  perspective: 90rem;
+}
+
+.tilt {
+  --rest-x: 0deg;
+  --rest-y: 0deg;
+  transform: rotateX(calc(var(--rest-x) + var(--pointer-y, 0) * -7deg))
+    rotateY(calc(var(--rest-y) + var(--pointer-x, 0) * 9deg));
+  transform-style: preserve-3d;
+}
+
+.angled {
+  --rest-x: 10deg;
+  --rest-y: -14deg;
+}
+
+/* Two blank plates behind a card give it thickness. */
+.stack {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius) * 2.6);
+  background: color-mix(in oklch, var(--card), var(--foreground) 12%);
+  transform: translateZ(-1.5rem);
+}
+
+.stack::after {
+  background: color-mix(in oklch, var(--card), var(--foreground) 22%);
+  transform: translateZ(-3rem);
+}
+
+/* The week leans back, and booked days rise from it as blocks. */
+.week {
+  transform: rotateX(42deg);
+  transform-style: preserve-3d;
+}
+
+.day {
+  --rise: calc(var(--day-height, 0.5rem) * var(--lift, 1));
+  position: relative;
+  transform: translateZ(var(--rise));
+  transform-style: preserve-3d;
+}
+
+.day::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--rise);
+  background: color-mix(in oklch, var(--day-color, var(--border)), black 28%);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+
+.bookedDay {
+  --day-color: var(--primary);
+  --day-height: 2.5rem;
+}
+
+/* A bar covers the detail, then slides off it. */
+.uncovered {
+  position: relative;
+  margin-left: -0.25rem;
+}
+
+.uncovered::after {
+  content: "";
+  position: absolute;
+  inset: 0.125rem 0;
+  border-radius: 0.375rem;
+  background: var(--primary);
+  scale: 0 1;
+  transform-origin: right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .uncovered::after {
+    animation: uncover 550ms cubic-bezier(0.7, 0, 0.2, 1) backwards;
+    animation-delay: calc(150ms + var(--order) * 90ms);
+  }
+
+  .tilt {
+    transition: transform 250ms ease-out;
+  }
+
+  .flipIn {
+    animation: flip-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  }
+
+  .flipIn + .flipIn {
+    animation-delay: 140ms;
+  }
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) rotateX(-65deg) translateY(2rem);
+  }
+}
+
+@keyframes uncover {
+  from {
+    scale: 1 1;
+  }
+}

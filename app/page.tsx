@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
 
-export default function Page() {
+import { AvailableTools } from "@/features/landing/available-tools"
+import { Closing } from "@/features/landing/closing"
+import { Faq } from "@/features/landing/faq"
+import { Hero } from "@/features/landing/hero"
+import { LandingFooter } from "@/features/landing/landing-footer"
+import { LenderControl } from "@/features/landing/lender-control"
+import { Privacy } from "@/features/landing/privacy"
+import { Reminders } from "@/features/landing/reminders"
+import { Statement } from "@/features/landing/statement"
+import { StructuredData } from "@/features/landing/structured-data"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <StructuredData />
+      <main className="mx-auto max-w-6xl max-xl:overflow-x-clip xl:border-x">
+        <Hero />
+        <AvailableTools />
+        <Statement />
+        <LenderControl />
+        <Reminders />
+        <Privacy />
+        <Faq />
+        <Closing />
+      </main>
+      <LandingFooter />
+    </>
   )
 }

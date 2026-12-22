@@ -1,0 +1,95 @@
+/* Counts the lines: 1.5 is halfway through the second one. */
+@property --playhead {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 4;
+}
+
+.lines {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.keyword {
+  background: linear-gradient(var(--tint), var(--tint)) no-repeat left / 100%
+    100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    height: 330svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  /* The stack climbs one step at the end of each line, and rests in between. */
+  .lines {
+    --playhead: calc(var(--progress, 1) * 4);
+    --step-1: clamp(0, (var(--playhead) - 0.7) / 0.3, 1);
+    --step-2: clamp(0, (var(--playhead) - 1.7) / 0.3, 1);
+    --step-3: clamp(0, (var(--playhead) - 2.7) / 0.3, 1);
+    --climb: calc(
+      var(--step-1) * var(--step-1) * (3 - 2 * var(--step-1)) + var(--step-2) *
+        var(--step-2) * (3 - 2 * var(--step-2)) + var(--step-3) *
+        var(--step-3) * (3 - 2 * var(--step-3))
+    );
+    gap: 0;
+    transition: --playhead 160ms ease-out;
+  }
+
+  /* 0 on stage, 1 for the next line, -1 for the one just read. */
+  .line {
+    --place: calc(var(--line) - var(--climb));
+    --past: clamp(0, 0 - var(--place), 1);
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: min(
+      clamp(0, 2 - var(--place), 1),
+      clamp(0, 1 + var(--place) * 0.8, 1)
+    );
+    transform: translateY(calc(var(--place) * var(--distance, 8.75rem)))
+      scale(calc(1 - var(--past) * 0.12));
+  }
+
+  .word {
+    --lit: clamp(
+      0,
+      (var(--playhead) - var(--line) - var(--word) * 0.42) / 0.14,
+      1
+    );
+    opacity: calc(0.18 + var(--lit) * 0.82);
+    translate: 0 calc((1 - var(--lit)) * 0.12em);
+  }
+
+  .keyword {
+    background-size: calc(var(--lit) * 100%) 100%;
+    background-color: color-mix(
+      in oklch,
+      var(--foreground) calc((1 - var(--lit)) * 25%),
+      transparent
+    );
+  }
+
+  .keyword svg {
+    rotate: calc((1 - var(--lit)) * -35deg);
+  }
+
+  @media (width >= 40rem) {
+    .line {
+      --distance: 12.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .line {
+      --distance: 9.5rem;
+    }
+  }
+}

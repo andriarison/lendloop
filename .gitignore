@@ -43,6 +43,7 @@ next-env.d.ts
 
 # local Convex and n8n state
 /.convex
+/.clerk/
 /.n8n
 
 # installed by the Convex CLI, restored from skills-lock.json

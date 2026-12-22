@@ -1,0 +1,53 @@
+/* `--progress` comes from trackScroll. Without it, everything is at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal,
+  .standUp,
+  .week,
+  .rise,
+  .sequence li {
+    --seen: clamp(
+      0,
+      (var(--progress, 0.5) - var(--from, 0)) / var(--span, 0.25),
+      1
+    );
+  }
+
+  .reveal {
+    opacity: var(--seen);
+    translate: 0 calc((1 - var(--seen)) * 3rem);
+  }
+
+  .standUp {
+    --span: 0.4;
+    transform: perspective(90rem) rotateX(calc((1 - var(--seen)) * 32deg))
+      scale(calc(0.92 + var(--seen) * 0.08));
+  }
+
+  .week {
+    --from: 0.12;
+    --span: 0.35;
+    --lift: var(--seen);
+  }
+
+  .rise {
+    --from: 0.08;
+    --span: 0.3;
+    opacity: var(--seen);
+    translate: 0 calc((1 - var(--seen)) * 5rem);
+  }
+
+  .sequence li {
+    --from: calc(0.22 + var(--order, 0) * 0.09);
+    --span: 0.1;
+    opacity: calc(0.15 + var(--seen) * 0.85);
+    translate: calc((1 - var(--seen)) * 1.5rem) 0;
+  }
+
+  .sequence li:nth-child(2) {
+    --order: 1;
+  }
+
+  .sequence li:nth-child(3) {
+    --order: 2;
+  }
+}
