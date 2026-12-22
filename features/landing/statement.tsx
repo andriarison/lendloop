@@ -15,40 +15,60 @@ import { trackPinnedScroll } from "@/lib/scroll-progress"
 
 import styles from "./statement.module.css"
 
-type Keyword = { icon: Icon; label: string; punctuation?: string }
+const COLORS = {
+  teal: "[--ink:var(--color-teal-700)] [--tint:var(--color-teal-100)] dark:[--ink:var(--color-teal-300)] dark:[--tint:var(--color-teal-900)]",
+  amber:
+    "[--ink:var(--color-amber-700)] [--tint:var(--color-amber-200)] dark:[--ink:var(--color-amber-300)] dark:[--tint:var(--color-amber-900)]",
+  sky: "[--ink:var(--color-sky-700)] [--tint:var(--color-sky-200)] dark:[--ink:var(--color-sky-300)] dark:[--tint:var(--color-sky-900)]",
+  rose: "[--ink:var(--color-rose-700)] [--tint:var(--color-rose-200)] dark:[--ink:var(--color-rose-300)] dark:[--tint:var(--color-rose-900)]",
+  lime: "[--ink:var(--color-lime-700)] [--tint:var(--color-lime-200)] dark:[--ink:var(--color-lime-300)] dark:[--tint:var(--color-lime-900)]",
+}
+
+type Keyword = {
+  icon: Icon
+  label: string
+  color: keyof typeof COLORS
+  punctuation?: string
+}
 type Word = string | Keyword
 
 const LINES: Word[][] = [
   "You need a drill for one afternoon.".split(" "),
   [
-    { icon: HandArrowDownIcon, label: "Borrow" },
+    { icon: HandArrowDownIcon, label: "Borrow", color: "teal" },
     ..."one from a neighbor.".split(" "),
   ],
   [
-    { icon: HandArrowUpIcon, label: "Lend" },
+    { icon: HandArrowUpIcon, label: "Lend", color: "amber" },
     ..."yours when it is free.".split(" "),
   ],
   [
     ..."LendLoop keeps the".split(" "),
-    { icon: CalendarCheckIcon, label: "dates", punctuation: "," },
+    { icon: CalendarCheckIcon, label: "dates", color: "sky", punctuation: "," },
     "the",
-    { icon: ChatCircleTextIcon, label: "answer" },
+    { icon: ChatCircleTextIcon, label: "answer", color: "rose" },
     "and",
     "the",
-    { icon: KeyReturnIcon, label: "return", punctuation: "." },
+    { icon: KeyReturnIcon, label: "return", color: "lime", punctuation: "." },
   ],
 ]
 
-function KeywordPill({ icon: KeywordIcon, label, punctuation }: Keyword) {
+function KeywordPill({
+  icon: KeywordIcon,
+  label,
+  color,
+  punctuation,
+}: Keyword) {
   return (
     <>
       <span
         className={cn(
           styles.keyword,
-          "inline-flex items-center gap-[0.25em] rounded-full px-[0.4em] align-baseline [--tint:color-mix(in_oklch,var(--primary)_14%,transparent)] dark:[--tint:color-mix(in_oklch,var(--primary)_55%,transparent)]"
+          COLORS[color],
+          "inline-flex items-center gap-[0.2em] rounded-full px-[0.36em] pt-[0.05em] pb-[0.1em] align-baseline leading-none"
         )}
       >
-        <KeywordIcon aria-hidden className="size-[0.8em]" />
+        <KeywordIcon aria-hidden className="size-[0.8em] text-(--ink)" />
         {label}
       </span>
       {punctuation}
@@ -63,7 +83,7 @@ export function Statement() {
         <div
           className={cn(
             styles.lines,
-            "mx-auto max-w-5xl text-center text-[2rem] leading-[1.4] font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.4]"
+            "mx-auto max-w-5xl text-center text-[2rem] leading-[1.25] font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.25]"
           )}
         >
           {LINES.map((words, line) => (

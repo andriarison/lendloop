@@ -54,7 +54,7 @@
       clamp(0, 2 - var(--place), 1),
       clamp(0, 1 + var(--place) * 0.8, 1)
     );
-    transform: translateY(calc(var(--place) * var(--distance, 10rem)))
+    transform: translateY(calc(var(--place) * var(--distance, 8.75rem)))
       scale(calc(1 - var(--past) * 0.12));
   }
 
@@ -83,7 +83,13 @@
 
   @media (width >= 40rem) {
     .line {
-      --distance: 12rem;
+      --distance: 12.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .line {
+      --distance: 9.5rem;
     }
   }
 }
