@@ -62,8 +62,11 @@ describe("notifying n8n", () => {
 
   it("tells the borrower about each status change", async () => {
     const requests = stubN8n(accept)
-    const { t, lender, approveLoan } = await createNeighborhood()
-    const loanId = await approveLoan()
+    const { t, lender, requestLoan } = await createNeighborhood()
+    const loanId = await requestLoan()
+    await elapse(t)
+    await lender.mutation(api.loans.approve, { loanId })
+    await elapse(t)
     await lender.mutation(api.loans.markReturned, { loanId })
     await elapse(t)
 
