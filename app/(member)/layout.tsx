@@ -1,8 +1,11 @@
 import { auth } from "@clerk/nextjs/server"
+import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { MemberGate } from "@/features/auth/member-gate"
 import { MemberNav } from "@/features/navigation/member-nav"
+
+export const metadata: Metadata = { robots: { index: false } }
 
 // Redirects visitors early. Convex functions enforce the real access rules.
 export default async function MemberLayout({

@@ -174,6 +174,7 @@ bunx convex run seed:run '{"overdueBorrowerEmail":"borrower+clerk_test@example.c
 | Name                                | Where                 | Purpose                                         |
 | ----------------------------------- | --------------------- | ----------------------------------------------- |
 | `NEXT_PUBLIC_CONVEX_URL`            | `.env.local`          | Convex address, written by the Convex CLI       |
+| `NEXT_PUBLIC_SITE_URL`              | `.env.local`, host    | Public address, for canonical links and sitemap |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `.env.local`          | Clerk key for the browser                       |
 | `CLERK_SECRET_KEY`                  | `.env.local`          | Clerk key for the Next.js server                |
 | `CLERK_JWT_ISSUER_DOMAIN`           | Convex                | Accepts only tokens from your Clerk application |
