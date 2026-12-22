@@ -9,13 +9,26 @@ import {
   Item,
   ItemContent,
   ItemDescription,
-  ItemMedia,
   ItemTitle,
 } from "@/components/ui/item"
 import { api } from "@/convex/_generated/api"
+import { ToolModel } from "@/features/tool-models/tool-model"
+import type { ToolName } from "@/features/tool-models/tool-parts"
 import { getToday } from "@/lib/dates"
 
-import { CATEGORY_ICONS, CATEGORY_LABELS } from "./tool-options"
+import styles from "./public-tool-list.module.css"
+import { CATEGORY_LABELS, type ToolCategory } from "./tool-options"
+
+const CARD_TURN = -36
+
+const CATEGORY_MODELS: Record<ToolCategory, ToolName> = {
+  power_tools: "drill",
+  hand_tools: "hammer",
+  garden: "plant",
+  kitchen: "pot",
+  camping: "tent",
+  other: "toolbox",
+}
 
 export function PublicToolList() {
   const tools = useQuery(api.tools.listPublic, { today: getToday() })
@@ -35,20 +48,25 @@ export function PublicToolList() {
       )}
       {tools && tools.length > 0 && (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map(({ name, category }, index) => {
-            const CategoryIcon = CATEGORY_ICONS[category]
-            return (
-              <Item key={index} variant="outline" render={<li />}>
-                <ItemMedia variant="icon">
-                  <CategoryIcon aria-hidden />
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle>{name}</ItemTitle>
-                  <ItemDescription>{CATEGORY_LABELS[category]}</ItemDescription>
-                </ItemContent>
-              </Item>
-            )
-          })}
+          {tools.map(({ name, category }, index) => (
+            <Item
+              key={index}
+              variant="outline"
+              data-spin-area
+              className={styles.card}
+              render={<li />}
+            >
+              <ToolModel
+                tool={CATEGORY_MODELS[category]}
+                turn={CARD_TURN}
+                className="size-24 shrink-0"
+              />
+              <ItemContent>
+                <ItemTitle className="text-base">{name}</ItemTitle>
+                <ItemDescription>{CATEGORY_LABELS[category]}</ItemDescription>
+              </ItemContent>
+            </Item>
+          ))}
         </ul>
       )}
     </section>

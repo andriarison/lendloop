@@ -7,6 +7,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
+import { LandingSection } from "./landing-section"
+import { TwoToneTitle } from "./two-tone-title"
+
 const QUESTIONS = [
   {
     question: "Does it cost anything?",
@@ -37,28 +40,24 @@ const QUESTIONS = [
 
 export function Faq() {
   return (
-    <section
-      aria-labelledby="questions"
-      className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16"
-    >
-      <h2
-        id="questions"
-        className="text-3xl font-semibold tracking-tight text-balance"
-      >
-        Common questions
-      </h2>
-      <Accordion className="motion-reduce:**:data-[slot=accordion-content]:animate-none">
+    <LandingSection labelledBy="questions">
+      <TwoToneTitle id="questions" lead="Common questions" />
+      <Accordion className="mx-auto max-w-3xl rounded-none border-0 motion-reduce:**:data-[slot=accordion-content]:animate-none">
         {QUESTIONS.map(({ question, answer }) => (
-          <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="rounded-2xl text-base focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset">
+          <AccordionItem
+            key={question}
+            value={question}
+            className="border-b data-open:bg-transparent"
+          >
+            <AccordionTrigger className="items-center rounded-2xl px-2 py-5 text-lg focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset">
               {question}
             </AccordionTrigger>
-            <AccordionContent className="text-base text-pretty">
+            <AccordionContent className="max-w-xl px-0 pb-6 text-base text-pretty text-muted-foreground">
               {answer}
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
-    </section>
+    </LandingSection>
   )
 }

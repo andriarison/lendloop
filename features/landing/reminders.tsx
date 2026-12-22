@@ -1,36 +1,48 @@
 "use client"
 
-import { OVERDUE_LOAN } from "./demo-data"
-import { DemoLoanCard } from "./demo-loan-card"
-import { FeatureRow } from "./feature-row"
-import { Pegboard } from "./pegboard"
+import { LoanActivity } from "@/features/loans/loan-activity"
 
-const POINTS = [
-  {
-    title: "A daily check",
-    text: "Once a day, an automation looks for loans past their last day and prepares a reminder for the borrower.",
-  },
-  {
-    title: "One reminder a day, at most",
-    text: "Each loan records its reminder for the day, so a second check does not repeat it.",
-  },
-  {
-    title: "Visible to both sides",
-    text: "The loan shows when a reminder or a notice went out, and when one is still waiting.",
-  },
-]
+import { BentoCard } from "./bento-card"
+import { DELIVERY_EXAMPLES, OVERDUE_LOAN } from "./demo-data"
+import { DemoLoanCard } from "./demo-loan-card"
+import { LandingSection } from "./landing-section"
+import { ReminderDays } from "./reminder-days"
+import { TwoToneTitle } from "./two-tone-title"
 
 export function Reminders() {
   return (
-    <FeatureRow
-      id="reminders"
-      title="Late tools get a daily reminder"
-      points={POINTS}
-      visual={
-        <Pegboard caption="A late loan and its last reminder. Example data.">
-          <DemoLoanCard loan={OVERDUE_LOAN} parties="Lent by Theo to Maya" />
-        </Pegboard>
-      }
-    />
+    <LandingSection labelledBy="reminders">
+      <TwoToneTitle
+        id="reminders"
+        lead="Late tools get a reminder."
+        rest="You do not have to ask."
+      />
+      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <BentoCard
+          isLayered
+          title="Checked every day."
+          text="An automation looks for loans past their last day and prepares a reminder for the borrower."
+        >
+          <DemoLoanCard loan={OVERDUE_LOAN} parties="Lent by Maya" />
+        </BentoCard>
+        <BentoCard
+          isLayered
+          title="Once a day, at most."
+          text="Reminders stop when the lender marks the tool as returned."
+        >
+          <ReminderDays />
+        </BentoCard>
+        <BentoCard
+          isLayered
+          title="Nothing hidden."
+          text="Both sides see which notices were sent, which are waiting and which were not sent."
+          className="md:col-span-2 lg:col-span-1"
+        >
+          <div className="rounded-4xl bg-background p-5 text-sm">
+            <LoanActivity entries={DELIVERY_EXAMPLES} />
+          </div>
+        </BentoCard>
+      </ul>
+    </LandingSection>
   )
 }

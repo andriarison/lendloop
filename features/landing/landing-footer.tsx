@@ -2,7 +2,7 @@ import Link from "next/link"
 
 const FOOTER_LINKS = [
   { href: "#available-tools", label: "Available tools" },
-  { href: "#how-it-works", label: "How a loan works" },
+  { href: "#how-it-works", label: "Try a loan" },
   { href: "#privacy", label: "Who sees what" },
 ]
 

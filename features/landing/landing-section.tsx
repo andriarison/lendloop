@@ -1,32 +1,29 @@
 import type { ReactNode } from "react"
 
-type LandingSectionProps = {
-  id: string
-  title: string
-  description: string
-  children: ReactNode
-}
+import styles from "./landing.module.css"
 
-export function LandingSection({
-  id,
-  title,
-  description,
-  children,
-}: LandingSectionProps) {
+type LandingSectionProps = { labelledBy?: string; children: ReactNode }
+
+const CORNERS = ["left-0 -translate-x-1/2", "right-0 translate-x-1/2"]
+
+export function LandingSection({ labelledBy, children }: LandingSectionProps) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-10">
-      <div className="flex max-w-2xl flex-col gap-3">
-        <h2
-          id={id}
-          className="scroll-mt-8 text-3xl font-semibold tracking-tight text-balance"
-        >
-          {title}
-        </h2>
-        <p className="text-lg text-pretty text-muted-foreground">
-          {description}
-        </p>
+    <section
+      aria-labelledby={labelledBy}
+      className="relative border-t py-20 sm:py-32"
+    >
+      {CORNERS.map((position) => (
+        <span
+          key={position}
+          aria-hidden
+          className={`absolute top-0 hidden size-3 -translate-y-1/2 bg-[linear-gradient(var(--muted-foreground),var(--muted-foreground)),linear-gradient(var(--muted-foreground),var(--muted-foreground))] bg-size-[1px_100%,100%_1px] bg-center bg-no-repeat xl:block ${position}`}
+        />
+      ))}
+      <div
+        className={`${styles.reveal} mx-auto flex max-w-5xl flex-col gap-12 px-4 sm:gap-20`}
+      >
+        {children}
       </div>
-      {children}
     </section>
   )
 }

@@ -1,0 +1,144 @@
+@property --lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.stage {
+  perspective: 90rem;
+}
+
+.tilt {
+  --rest-x: 0deg;
+  --rest-y: 0deg;
+  transform: rotateX(calc(var(--rest-x) + var(--pointer-y, 0) * -7deg))
+    rotateY(calc(var(--rest-y) + var(--pointer-x, 0) * 9deg));
+  transform-style: preserve-3d;
+}
+
+.angled {
+  --rest-x: 10deg;
+  --rest-y: -14deg;
+}
+
+/* Two blank plates behind a card give it thickness. */
+.stack {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius) * 2.6);
+  background: color-mix(in oklch, var(--card), var(--foreground) 12%);
+  transform: translateZ(-1.5rem);
+}
+
+.stack::after {
+  background: color-mix(in oklch, var(--card), var(--foreground) 22%);
+  transform: translateZ(-3rem);
+}
+
+/* The week leans back, and booked days rise from it as blocks. */
+.week {
+  transform: rotateX(42deg);
+  transform-style: preserve-3d;
+}
+
+.day {
+  --rise: calc(var(--day-height, 0.5rem) * var(--lift));
+  position: relative;
+  transform: translateZ(var(--rise));
+  transform-style: preserve-3d;
+}
+
+.day::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--rise);
+  background: color-mix(in oklch, var(--day-color, var(--border)), black 28%);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+
+.bookedDay {
+  --day-color: var(--primary);
+  --day-height: 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transition: transform 250ms ease-out;
+  }
+
+  .flipIn {
+    animation: flip-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  }
+
+  .flipIn + .flipIn {
+    animation-delay: 140ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .unfold {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 42%;
+    }
+
+    .standUp {
+      animation: stand-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .week {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 55%;
+    }
+  }
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) rotateX(-65deg) translateY(2rem);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0.15;
+    transform: perspective(50rem) rotateX(-55deg) translateY(1rem);
+  }
+}
+
+@keyframes stand-up {
+  from {
+    transform: perspective(90rem) rotateX(32deg) scale(0.92);
+  }
+}
+
+@keyframes lift {
+  from {
+    --lift: 0;
+  }
+}
