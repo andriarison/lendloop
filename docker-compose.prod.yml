@@ -1,0 +1,24 @@
+# Adds HTTPS in front of n8n:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  n8n:
+    environment:
+      N8N_PROXY_HOPS: "1"
+      WEBHOOK_URL: https://${N8N_DOMAIN:?Set N8N_DOMAIN to the public address of n8n}
+
+  caddy:
+    image: docker.io/library/caddy:2
+    depends_on:
+      - n8n
+    environment:
+      N8N_DOMAIN: ${N8N_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./n8n/Caddyfile:/etc/caddy/Caddyfile:ro,z
+      - caddy_data:/data
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
