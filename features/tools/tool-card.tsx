@@ -29,7 +29,8 @@ export function ToolCard({ tool, actions }: ToolCardProps) {
           <h2 className="wrap-anywhere">{tool.name}</h2>
         </CardTitle>
         <CardDescription>
-          {CATEGORY_LABELS[tool.category]}, {CONDITION_LABELS[tool.condition]}
+          {CATEGORY_LABELS[tool.category]},{" "}
+          {CONDITION_LABELS[tool.condition].toLowerCase()} condition
         </CardDescription>
         <CardAction>
           <Badge variant={tool.isAvailable ? "secondary" : "outline"}>
