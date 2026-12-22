@@ -219,7 +219,8 @@ The tests run the real Convex functions in memory with `convex-test`, and the re
 
 - **Automated:** the tests above, plus format, lint, types and build in CI.
 - **Checked in a browser:** every page and journey, with the real components and Convex functions running in memory. The screenshots come from that setup.
-- **Not checked yet:** real Clerk sign-in, and the workflows running inside n8n.
+- **Checked by hand:** a real Clerk sign-in that reaches Convex.
+- **Not checked yet:** the workflows running inside n8n.
 
 ## Security decisions
 
