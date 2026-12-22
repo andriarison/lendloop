@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { api } from "./_generated/api"
 import {
-  createNeighbourhood,
+  createNeighborhood,
   DRILL,
   expectRefusal,
   TODAY,
@@ -13,13 +13,13 @@ freezeClock()
 
 describe("signed-out visitors", () => {
   it("see only the name and category of available tools", async () => {
-    const { t } = await createNeighbourhood()
+    const { t } = await createNeighborhood()
     const tools = await t.query(api.tools.listPublic, { today: TODAY })
     expect(tools).toEqual([{ name: DRILL.name, category: DRILL.category }])
   })
 
   it("cannot list, request or browse the full catalogue", async () => {
-    const { t, toolId } = await createNeighbourhood()
+    const { t, toolId } = await createNeighborhood()
     await expectRefusal(
       t.query(api.tools.list, { today: TODAY }),
       "UNAUTHENTICATED"
@@ -38,14 +38,14 @@ describe("signed-out visitors", () => {
 
 describe("tool ownership", () => {
   it("refuses to edit someone else's tool, even for an admin", async () => {
-    const { stranger, admin, toolId } = await createNeighbourhood()
+    const { stranger, admin, toolId } = await createNeighborhood()
     const edit = { ...DRILL, name: "Mine now", toolId }
     await expectRefusal(stranger.mutation(api.tools.update, edit), "FORBIDDEN")
     await expectRefusal(admin.mutation(api.tools.update, edit), "FORBIDDEN")
   })
 
   it("refuses to remove someone else's tool", async () => {
-    const { stranger, toolId } = await createNeighbourhood()
+    const { stranger, toolId } = await createNeighborhood()
     await expectRefusal(
       stranger.mutation(api.tools.remove, { toolId }),
       "FORBIDDEN"
@@ -53,7 +53,7 @@ describe("tool ownership", () => {
   })
 
   it("lets the owner edit and remove a tool", async () => {
-    const { t, lender, toolId } = await createNeighbourhood()
+    const { t, lender, toolId } = await createNeighborhood()
     await lender.mutation(api.tools.update, {
       ...DRILL,
       name: "Hammer drill",
@@ -69,7 +69,7 @@ describe("tool ownership", () => {
 
 describe("admin functions", () => {
   it("refuse a regular user", async () => {
-    const { t, stranger } = await createNeighbourhood()
+    const { t, stranger } = await createNeighborhood()
     const userId = await t.run(async (ctx) => {
       const user = await ctx.db.query("users").first()
       return user!._id
@@ -86,7 +86,7 @@ describe("admin functions", () => {
   })
 
   it("let an admin remove a listing, view loans and trust a lender", async () => {
-    const { admin, stranger, toolId, requestLoan } = await createNeighbourhood()
+    const { admin, stranger, toolId, requestLoan } = await createNeighborhood()
     await requestLoan()
     expect(await admin.query(api.loans.listAll, {})).toHaveLength(1)
 
@@ -103,7 +103,7 @@ describe("admin functions", () => {
   })
 
   it("keep the role when a user signs in again", async () => {
-    const { admin, stranger } = await createNeighbourhood()
+    const { admin, stranger } = await createNeighborhood()
     await admin.mutation(api.users.ensureCurrent, {})
     await stranger.mutation(api.users.ensureCurrent, {})
     expect(await admin.query(api.users.current, {})).toMatchObject({
@@ -117,7 +117,7 @@ describe("admin functions", () => {
 
 describe("data minimisation", () => {
   it("never sends an email address to the browser", async () => {
-    const { lender, borrower, admin, requestLoan } = await createNeighbourhood()
+    const { lender, borrower, admin, requestLoan } = await createNeighborhood()
     await requestLoan()
     const responses = await Promise.all([
       borrower.query(api.tools.list, { today: TODAY }),

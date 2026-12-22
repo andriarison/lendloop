@@ -42,7 +42,7 @@ export function freezeClock() {
   })
 }
 
-export async function createNeighbourhood() {
+export async function createNeighborhood() {
   const t = convexTest(schema, modules)
 
   async function signUp(name: string) {

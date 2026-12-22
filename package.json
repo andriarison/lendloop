@@ -2,7 +2,7 @@
   "name": "lendloop",
   "version": "0.1.0",
   "private": true,
-  "description": "A neighbourhood tool-lending board with signed, idempotent n8n automations.",
+  "description": "A neighborhood tool-lending board with signed, idempotent n8n automations.",
   "type": "module",
   "packageManager": "bun@1.4.0",
   "engines": {

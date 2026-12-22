@@ -6,7 +6,7 @@ import { findCurrentUser, requireAdmin, requireIdentity } from "./model/auth"
 import { fail } from "./model/errors"
 import { roleValidator } from "./model/validators"
 
-const DEFAULT_NAME = "Neighbour"
+const DEFAULT_NAME = "Neighbor"
 
 export const current = query({
   args: {},

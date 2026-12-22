@@ -1,6 +1,6 @@
 # LendLoop
 
-A neighbourhood tool-lending board. Next.js App Router, TypeScript, Clerk, Convex and n8n. Package manager: bun.
+A neighborhood tool-lending board. Next.js App Router, TypeScript, Clerk, Convex and n8n. Package manager: bun.
 
 ## Architecture
 

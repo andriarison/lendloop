@@ -5,7 +5,7 @@ import { api, internal } from "./_generated/api"
 import { HTTP_STATUS, NOTIFICATION_RETRY_DELAYS_MS } from "./constants"
 import { readSignedBody } from "./model/signatures"
 import type schema from "./schema"
-import { createNeighbourhood, NEXT_WEEK, freezeClock } from "./test.setup"
+import { createNeighborhood, NEXT_WEEK, freezeClock } from "./test.setup"
 
 freezeClock()
 afterEach(() => vi.unstubAllGlobals())
@@ -39,7 +39,7 @@ async function elapse(t: TestConvex<typeof schema>, delay = 1) {
 describe("notifying n8n", () => {
   it("sends a signed payload with only the fields it needs", async () => {
     const requests = stubN8n(accept)
-    const { t, requestLoan } = await createNeighbourhood()
+    const { t, requestLoan } = await createNeighborhood()
     await requestLoan()
     await elapse(t)
     await elapse(t, NOTIFICATION_RETRY_DELAYS_MS[0])
@@ -62,7 +62,7 @@ describe("notifying n8n", () => {
 
   it("tells the borrower about each status change", async () => {
     const requests = stubN8n(accept)
-    const { t, lender, approveLoan } = await createNeighbourhood()
+    const { t, lender, approveLoan } = await createNeighborhood()
     const loanId = await approveLoan()
     await lender.mutation(api.loans.markReturned, { loanId })
     await elapse(t)
@@ -81,7 +81,7 @@ describe("notifying n8n", () => {
 describe("when n8n is down", () => {
   it("keeps the loan, shows the notification as pending, then recovers", async () => {
     stubN8n(refuseConnection)
-    const { t, borrower, requestLoan } = await createNeighbourhood()
+    const { t, borrower, requestLoan } = await createNeighborhood()
     await requestLoan()
     await elapse(t)
 
@@ -100,7 +100,7 @@ describe("when n8n is down", () => {
 
   it("marks the notification as failed after the last attempt", async () => {
     const requests = stubN8n(crash)
-    const { t, requestLoan } = await createNeighbourhood()
+    const { t, requestLoan } = await createNeighborhood()
     await requestLoan()
     await elapse(t)
     for (const delay of NOTIFICATION_RETRY_DELAYS_MS) await elapse(t, delay)

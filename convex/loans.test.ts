@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { api } from "./_generated/api"
 import {
-  createNeighbourhood,
+  createNeighborhood,
   expectRefusal,
   NEXT_WEEK,
   TODAY,
@@ -16,7 +16,7 @@ const FOLLOWING = { startDate: "2026-06-25", endDate: "2026-06-26" }
 
 describe("requesting a loan", () => {
   it("refuses to borrow your own tool", async () => {
-    const { lender, requestLoan } = await createNeighbourhood()
+    const { lender, requestLoan } = await createNeighborhood()
     await expectRefusal(requestLoan(NEXT_WEEK, lender), "FORBIDDEN")
   })
 
@@ -25,12 +25,12 @@ describe("requesting a loan", () => {
     ["an end before the start", { startDate: "2026-06-20", endDate: TODAY }],
     ["an impossible date", { startDate: "2026-06-31", endDate: "2026-07-02" }],
   ])("refuses %s", async (_case, range) => {
-    const { requestLoan } = await createNeighbourhood()
+    const { requestLoan } = await createNeighborhood()
     await expectRefusal(requestLoan(range), "INVALID_INPUT")
   })
 
   it("refuses dates that are already booked", async () => {
-    const { requestLoan, approveLoan } = await createNeighbourhood()
+    const { requestLoan, approveLoan } = await createNeighborhood()
     await approveLoan()
     await expectRefusal(requestLoan(OVERLAPPING), "CONFLICT")
     await expect(requestLoan(FOLLOWING)).resolves.toBeDefined()
@@ -38,7 +38,7 @@ describe("requesting a loan", () => {
 
   it("treats an overdue tool as booked until it is returned", async () => {
     const { lender, requestLoan, approveLoan, makeOverdue } =
-      await createNeighbourhood()
+      await createNeighborhood()
     const loanId = await approveLoan()
     await makeOverdue(loanId)
     const today = { startDate: TODAY, endDate: TODAY }
@@ -51,7 +51,7 @@ describe("requesting a loan", () => {
 
 describe("answering a request", () => {
   it("refuses to approve two loans with overlapping dates", async () => {
-    const { lender, stranger, requestLoan } = await createNeighbourhood()
+    const { lender, stranger, requestLoan } = await createNeighborhood()
     const first = await requestLoan()
     const second = await requestLoan(OVERLAPPING, stranger)
 
@@ -64,7 +64,7 @@ describe("answering a request", () => {
 
   it("refuses anyone but the lender", async () => {
     const { borrower, stranger, admin, requestLoan } =
-      await createNeighbourhood()
+      await createNeighborhood()
     const loanId = await requestLoan()
 
     for (const user of [borrower, stranger, admin]) {
@@ -80,7 +80,7 @@ describe("answering a request", () => {
 
   it("shows a loan only to its lender and its borrower", async () => {
     const { lender, borrower, stranger, requestLoan } =
-      await createNeighbourhood()
+      await createNeighborhood()
     await requestLoan()
     expect(await borrower.query(api.loans.listMine, {})).toHaveLength(1)
     expect(await lender.query(api.loans.listIncoming, {})).toHaveLength(1)
@@ -91,7 +91,7 @@ describe("answering a request", () => {
 
 describe("status transitions", () => {
   it("refuses to return a loan that was never approved", async () => {
-    const { lender, requestLoan } = await createNeighbourhood()
+    const { lender, requestLoan } = await createNeighborhood()
     const loanId = await requestLoan()
     await expectRefusal(
       lender.mutation(api.loans.markReturned, { loanId }),
@@ -100,7 +100,7 @@ describe("status transitions", () => {
   })
 
   it("refuses to reopen a declined loan", async () => {
-    const { lender, requestLoan } = await createNeighbourhood()
+    const { lender, requestLoan } = await createNeighborhood()
     const loanId = await requestLoan()
     await lender.mutation(api.loans.decline, { loanId })
     await expectRefusal(
@@ -110,7 +110,7 @@ describe("status transitions", () => {
   })
 
   it("refuses to approve, decline or return a loan twice", async () => {
-    const { lender, approveLoan } = await createNeighbourhood()
+    const { lender, approveLoan } = await createNeighborhood()
     const loanId = await approveLoan()
     await expectRefusal(
       lender.mutation(api.loans.approve, { loanId }),
@@ -129,7 +129,7 @@ describe("status transitions", () => {
 
   it("declines pending requests when the tool is removed", async () => {
     const { lender, borrower, toolId, requestLoan } =
-      await createNeighbourhood()
+      await createNeighborhood()
     await requestLoan()
     await lender.mutation(api.tools.remove, { toolId })
     const [loan] = await borrower.query(api.loans.listMine, {})

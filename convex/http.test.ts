@@ -7,7 +7,7 @@ import {
   SIGNATURE_TOLERANCE_SECONDS,
 } from "./constants"
 import {
-  createNeighbourhood,
+  createNeighborhood,
   signedRequest,
   TODAY,
   freezeClock,
@@ -20,20 +20,20 @@ const REMINDERS_PATH = "/automation/reminders"
 const EXPIRED_MS = (SIGNATURE_TOLERANCE_SECONDS + 1) * MS_PER_SECOND
 
 async function createOverdueLoan() {
-  const neighbourhood = await createNeighbourhood()
-  const loanId = await neighbourhood.approveLoan()
-  await neighbourhood.makeOverdue(loanId)
+  const neighborhood = await createNeighborhood()
+  const loanId = await neighborhood.approveLoan()
+  await neighborhood.makeOverdue(loanId)
 
   async function report(status: "sent" | "failed") {
     const body = JSON.stringify({ loanId, reminderDate: TODAY, status })
-    return await neighbourhood.t.fetch(
+    return await neighborhood.t.fetch(
       REMINDERS_PATH,
       await signedRequest(REMINDERS_PATH, { method: "POST", body })
     )
   }
 
   async function fetchOverdue() {
-    const response = await neighbourhood.t.fetch(
+    const response = await neighborhood.t.fetch(
       OVERDUE_PATH,
       await signedRequest(OVERDUE_PATH, { method: "GET" })
     )
@@ -41,17 +41,17 @@ async function createOverdueLoan() {
   }
 
   function countReminders() {
-    return neighbourhood.t.run(
+    return neighborhood.t.run(
       async (ctx) => (await ctx.db.query("reminders").take(10)).length
     )
   }
 
-  return { ...neighbourhood, loanId, report, fetchOverdue, countReminders }
+  return { ...neighborhood, loanId, report, fetchOverdue, countReminders }
 }
 
 describe("signature checks", () => {
   it("refuse an unsigned request", async () => {
-    const { t } = await createNeighbourhood()
+    const { t } = await createNeighborhood()
     const response = await t.fetch(OVERDUE_PATH, { method: "GET" })
     expect(response.status).toBe(HTTP_STATUS.unauthorized)
   })
@@ -61,7 +61,7 @@ describe("signature checks", () => {
     ["an expired signature", { signedAt: Date.parse(TODAY) }],
     ["a signature made for another path", { signedPath: REMINDERS_PATH }],
   ])("refuse %s", async (_case, options) => {
-    const { t } = await createNeighbourhood()
+    const { t } = await createNeighborhood()
     const response = await t.fetch(
       OVERDUE_PATH,
       await signedRequest(OVERDUE_PATH, { method: "GET", ...options })
@@ -147,7 +147,7 @@ describe("reminder write-back", () => {
   })
 
   it("refuses an invalid body and an unknown loan", async () => {
-    const { t } = await createNeighbourhood()
+    const { t } = await createNeighborhood()
     const send = async (body: string) =>
       await t.fetch(
         REMINDERS_PATH,
