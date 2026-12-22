@@ -2,14 +2,8 @@
 
 import type { FormEvent } from "react"
 
-import { PendingButton } from "@/components/pending-button"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field"
+import { DescribedField, getDescriptionId } from "@/components/described-field"
+import { DialogForm } from "@/components/dialog-form"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
@@ -64,67 +58,79 @@ export function ToolForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="name">Name</FieldLabel>
-          <Input
-            id="name"
-            name="name"
-            required
-            maxLength={TOOL_NAME_MAX_LENGTH}
-            placeholder="Cordless drill"
-            defaultValue={initialValues?.name}
-          />
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="category">Category</FieldLabel>
-          <NativeSelect
-            id="category"
-            name="category"
-            className="w-full"
-            defaultValue={initialValues?.category}
-          >
-            {TOOL_CATEGORIES.map((category) => (
-              <NativeSelectOption key={category} value={category}>
-                {CATEGORY_LABELS[category]}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="condition">Condition</FieldLabel>
-          <NativeSelect
-            id="condition"
-            name="condition"
-            className="w-full"
-            defaultValue={initialValues?.condition}
-          >
-            {TOOL_CONDITIONS.map((condition) => (
-              <NativeSelectOption key={condition} value={condition}>
-                {CONDITION_LABELS[condition]}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="description">Description</FieldLabel>
-          <Textarea
-            id="description"
-            name="description"
-            maxLength={TOOL_DESCRIPTION_MAX_LENGTH}
-            placeholder="18 V, two batteries and a charger."
-            defaultValue={initialValues?.description}
-          />
-          <FieldDescription>
-            Leave out your address and phone number.
-          </FieldDescription>
-        </Field>
-        {error && <FieldError>{error}</FieldError>}
-        <PendingButton type="submit" isPending={isPending}>
-          {submitLabel}
-        </PendingButton>
-      </FieldGroup>
-    </form>
+    <DialogForm
+      submitLabel={submitLabel}
+      isPending={isPending}
+      error={error}
+      onSubmit={handleSubmit}
+    >
+      <DescribedField
+        id="name"
+        label="Name"
+        description="Shown to everyone, including visitors."
+      >
+        <Input
+          id="name"
+          name="name"
+          required
+          maxLength={TOOL_NAME_MAX_LENGTH}
+          placeholder="Cordless drill"
+          defaultValue={initialValues?.name}
+          aria-describedby={getDescriptionId("name")}
+        />
+      </DescribedField>
+      <DescribedField
+        id="category"
+        label="Category"
+        description="Helps neighbors find the tool with the filter."
+      >
+        <NativeSelect
+          id="category"
+          name="category"
+          className="w-full"
+          defaultValue={initialValues?.category}
+          aria-describedby={getDescriptionId("category")}
+        >
+          {TOOL_CATEGORIES.map((category) => (
+            <NativeSelectOption key={category} value={category}>
+              {CATEGORY_LABELS[category]}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </DescribedField>
+      <DescribedField
+        id="condition"
+        label="Condition"
+        description="Tells the borrower what to expect."
+      >
+        <NativeSelect
+          id="condition"
+          name="condition"
+          className="w-full"
+          defaultValue={initialValues?.condition}
+          aria-describedby={getDescriptionId("condition")}
+        >
+          {TOOL_CONDITIONS.map((condition) => (
+            <NativeSelectOption key={condition} value={condition}>
+              {CONDITION_LABELS[condition]}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </DescribedField>
+      <DescribedField
+        id="description"
+        label="Description"
+        description="Optional. Leave out your address and phone number."
+      >
+        <Textarea
+          id="description"
+          name="description"
+          maxLength={TOOL_DESCRIPTION_MAX_LENGTH}
+          placeholder="18 V, two batteries and a charger."
+          defaultValue={initialValues?.description}
+          aria-describedby={getDescriptionId("description")}
+        />
+      </DescribedField>
+    </DialogForm>
   )
 }

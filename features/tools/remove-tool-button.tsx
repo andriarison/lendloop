@@ -3,6 +3,7 @@
 import { useMutation } from "convex/react"
 import { useState } from "react"
 
+import { DialogBody } from "@/components/dialog-body"
 import { PendingButton } from "@/components/pending-button"
 import {
   AlertDialog,
@@ -46,22 +47,26 @@ export function RemoveToolButton({ tool }: { tool: Tool }) {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Remove {tool.name}?</AlertDialogTitle>
-          <AlertDialogDescription>
-            It leaves the board for everyone, and pending requests are declined.
-            Current loans stay open until the tool is returned.
-          </AlertDialogDescription>
         </AlertDialogHeader>
-        {error && <FieldError>{error}</FieldError>}
-        <AlertDialogFooter>
-          <AlertDialogCancel>Keep tool</AlertDialogCancel>
-          <PendingButton
-            variant="destructive"
-            isPending={isPending}
-            onClick={handleRemove}
-          >
-            Remove tool
-          </PendingButton>
-        </AlertDialogFooter>
+        <DialogBody>
+          <div className="flex flex-col gap-3">
+            <AlertDialogDescription>
+              It leaves the board for everyone, and pending requests are
+              declined. Current loans stay open until the tool is returned.
+            </AlertDialogDescription>
+            {error && <FieldError>{error}</FieldError>}
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep tool</AlertDialogCancel>
+            <PendingButton
+              variant="destructive"
+              isPending={isPending}
+              onClick={handleRemove}
+            >
+              Remove tool
+            </PendingButton>
+          </AlertDialogFooter>
+        </DialogBody>
       </AlertDialogContent>
     </AlertDialog>
   )
