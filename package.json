@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:backend": "convex dev",
+    "seed": "convex run seed:run",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --cache --cache-location .next/cache/eslint/ --max-warnings 0 .",

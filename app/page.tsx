@@ -1,19 +1,20 @@
-import { Button } from "@/components/ui/button"
+import { SignInPrompt } from "@/features/auth/sign-in-prompt"
+import { PublicToolList } from "@/features/tools/public-tool-list"
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <main className="mx-auto flex max-w-5xl flex-col gap-12 px-4 py-12 sm:py-20">
+      <section className="flex flex-col items-start gap-6">
+        <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          Borrow what you need. Lend what you don’t.
+        </h1>
+        <p className="max-w-prose text-lg text-pretty text-muted-foreground">
+          LendLoop is a shared tool shed for your neighborhood. Find a drill for
+          the afternoon, or put yours to work between projects.
+        </p>
+        <SignInPrompt />
+      </section>
+      <PublicToolList />
+    </main>
   )
 }
