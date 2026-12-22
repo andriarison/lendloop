@@ -3,7 +3,7 @@ import { defineConfig } from "vitest/config"
 export default defineConfig({
   test: {
     environment: "edge-runtime",
-    include: ["convex/**/*.test.ts", "n8n/**/*.test.ts"],
+    include: ["{convex,features,n8n}/**/*.test.ts"],
     unstubGlobals: true,
     server: { deps: { inline: ["convex-test"] } },
     env: {

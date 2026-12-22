@@ -10,16 +10,17 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToolModel } from "@/features/tool-models/tool-model"
+import type { ToolName } from "@/features/tool-models/tool-parts"
 import { ToolCard } from "@/features/tools/tool-card"
 import { CATEGORY_ICONS, CATEGORY_LABELS } from "@/features/tools/tool-options"
 
-import { VISIBLE_DETAILS } from "./constants"
+import { VIEWER_TURN, VISIBLE_DETAILS } from "./constants"
 import { BOOKED_TOOL, DEMO_TOOL, RETURNED_LOAN } from "./demo-data"
 import { DemoLoanCard } from "./demo-loan-card"
 import { LandingSection } from "./landing-section"
 import styles from "./landing.module.css"
 import { Pegboard } from "./pegboard"
-import { Tilt } from "./tilt"
 import { TwoToneTitle } from "./two-tone-title"
 import { ViewerDetails } from "./viewer-details"
 
@@ -27,9 +28,13 @@ type Viewer = keyof typeof VISIBLE_DETAILS
 
 const CategoryIcon = CATEGORY_ICONS[DEMO_TOOL.category]
 
-const VIEWERS: Record<Viewer, { label: string; preview: ReactNode }> = {
+const VIEWERS: Record<
+  Viewer,
+  { label: string; model: ToolName; preview: ReactNode }
+> = {
   visitor: {
     label: "Visitor",
+    model: "padlock",
     preview: (
       <Item variant="outline" className="rounded-4xl bg-card">
         <ItemMedia variant="icon">
@@ -46,10 +51,12 @@ const VIEWERS: Record<Viewer, { label: string; preview: ReactNode }> = {
   },
   neighbor: {
     label: "Neighbor",
+    model: "house",
     preview: <ToolCard tool={BOOKED_TOOL} />,
   },
   party: {
     label: "Loan party",
+    model: "key",
     preview: (
       <div className="flex flex-col gap-4">
         <ToolCard tool={BOOKED_TOOL} />
@@ -75,7 +82,7 @@ export function Privacy() {
             </TabsTrigger>
           ))}
         </TabsList>
-        {Object.entries(VIEWERS).map(([viewer, { preview }]) => (
+        {Object.entries(VIEWERS).map(([viewer, { model, preview }]) => (
           <TabsContent
             key={viewer}
             value={viewer}
@@ -86,11 +93,14 @@ export function Privacy() {
               aria-hidden
               className="flex flex-col justify-center p-5 sm:p-10 lg:min-h-112"
             >
-              <Tilt isAngled>
-                <div className={styles.stack}>
-                  <div className={styles.flipIn}>{preview}</div>
-                </div>
-              </Tilt>
+              <ToolModel
+                tool={model}
+                accent="amber"
+                turn={VIEWER_TURN[viewer as Viewer]}
+                followsScroll
+                className="-mb-4 size-48 self-center sm:size-56"
+              />
+              <div className={styles.flipIn}>{preview}</div>
             </Pegboard>
             <ViewerDetails visibleCount={VISIBLE_DETAILS[viewer as Viewer]} />
           </TabsContent>

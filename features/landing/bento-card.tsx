@@ -1,5 +1,9 @@
+"use client"
+
 import { cn } from "cn"
 import type { ReactNode } from "react"
+
+import { trackScroll } from "@/lib/scroll-progress"
 
 import styles from "./landing.module.css"
 import { Tilt } from "./tilt"
@@ -21,6 +25,7 @@ export function BentoCard({
 }: BentoCardProps) {
   return (
     <li
+      ref={trackScroll}
       className={cn(
         "flex flex-col justify-between gap-10 overflow-clip rounded-4xl bg-muted p-6 sm:p-8 dark:bg-card",
         className

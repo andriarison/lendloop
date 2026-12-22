@@ -2,7 +2,8 @@ export const VERTEX_SHADER = `
 attribute vec3 position;
 attribute vec3 normal;
 uniform vec3 offset;
-uniform vec3 rotation;
+uniform vec3 view;
+uniform vec2 pose;
 uniform vec2 frame;
 varying vec3 facing;
 varying vec3 point;
@@ -18,19 +19,21 @@ vec2 turn(vec2 value, float angle) {
 }
 
 vec3 place(vec3 value) {
-  value.zx = turn(value.zx, rotation.y);
-  value.yz = turn(value.yz, rotation.x);
+  value.zx = turn(value.zx, view.y);
+  value.yz = turn(value.yz, view.x);
+  value.xy = turn(value.xy, view.z);
+  return value;
+}
+
+vec3 posePart(vec3 value) {
+  value.xy = turn(value.xy, pose.x);
+  value.zx = turn(value.zx, pose.y);
   return value;
 }
 
 void main() {
-  vec3 rolled = position;
-  rolled.xy = turn(rolled.xy, rotation.z);
-  vec3 tilted = normal;
-  tilted.xy = turn(tilted.xy, rotation.z);
-
-  point = place(rolled + offset) - vec3(0.0, 0.0, DISTANCE);
-  facing = place(tilted);
+  point = place(posePart(position) + offset) - vec3(0.0, 0.0, DISTANCE);
+  facing = place(posePart(normal));
 
   float depth = (point.z * (FAR + NEAR) + 2.0 * FAR * NEAR) / (NEAR - FAR);
   gl_Position = vec4(point.xy * DISTANCE / frame, depth, -point.z);

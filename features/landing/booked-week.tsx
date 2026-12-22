@@ -1,6 +1,11 @@
+"use client"
+
 import { cn } from "cn"
 
+import { trackScroll } from "@/lib/scroll-progress"
+
 import styles from "./landing.module.css"
+import scrollStyles from "./scroll.module.css"
 
 const WEEK = [
   { weekday: "Mon", day: "8" },
@@ -14,13 +19,22 @@ const WEEK = [
 
 export function BookedWeek() {
   return (
-    <div className="flex flex-col gap-6 rounded-3xl bg-background px-4 pt-4 pb-8 sm:px-8 sm:pt-6">
+    <div
+      ref={trackScroll}
+      className="flex flex-col gap-6 rounded-3xl bg-background px-4 pt-4 pb-8 sm:px-8 sm:pt-6"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-medium">Cordless drill</p>
         <p className="text-sm text-muted-foreground">Booked: Jun 12 – 14</p>
       </div>
       <div className={styles.stage}>
-        <ol className={cn(styles.week, "grid grid-cols-7 gap-2 sm:gap-3")}>
+        <ol
+          className={cn(
+            styles.week,
+            scrollStyles.week,
+            "grid grid-cols-7 gap-2 sm:gap-3"
+          )}
+        >
           {WEEK.map(({ weekday, day, isBooked }) => (
             <li
               key={day}

@@ -1,12 +1,13 @@
 "use client"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { trackScroll } from "@/lib/scroll-progress"
 
 import { DemoPanes } from "./demo-panes"
 import { DECLINED_STEP, type DemoStep, STEPS } from "./loan-steps"
-import styles from "./landing.module.css"
 import { LoanShelf } from "./loan-shelf"
 import { Pegboard } from "./pegboard"
+import styles from "./scroll.module.css"
 import { Tilt } from "./tilt"
 import { useDemoLoan } from "./use-demo-loan"
 
@@ -16,7 +17,11 @@ export function LoanDemo() {
     loan?.status === "declined" ? DECLINED_STEP : STEPS[step]
 
   return (
-    <section aria-labelledby="how-it-works" className="flex flex-col gap-6">
+    <section
+      ref={trackScroll}
+      aria-labelledby="how-it-works"
+      className="flex flex-col gap-6"
+    >
       <h2
         id="how-it-works"
         className="scroll-mt-8 text-center text-lg font-medium"

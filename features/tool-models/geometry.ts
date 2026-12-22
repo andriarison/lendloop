@@ -8,22 +8,9 @@ import {
   QUARTER_TURN,
   ROUND_SIDES,
 } from "./constants"
+import { normalize, pushQuad, type Vector, type Vertex } from "./mesh"
+import { buildRing } from "./ring"
 import type { ToolPart } from "./tool-parts"
-
-type Vector = { x: number; y: number; z: number }
-type Vertex = { position: Vector; normal: Vector }
-
-function normalize({ x, y, z }: Vector): Vector {
-  const length = Math.hypot(x, y, z) || 1
-  return { x: x / length, y: y / length, z: z / length }
-}
-
-function pushQuad(out: number[], a: Vertex, b: Vertex, c: Vertex, d: Vertex) {
-  for (const { position, normal } of [a, b, c, a, c, d]) {
-    out.push(position.x, position.y, position.z)
-    out.push(normal.x, normal.y, normal.z)
-  }
-}
 
 function getBevel(...sizes: number[]) {
   return Math.min(MAX_BEVEL, Math.min(...sizes) * BEVEL_RATIO)
@@ -158,8 +145,8 @@ function buildRod({
   return out
 }
 
+const BUILDERS = { box: buildBox, rod: buildRod, ring: buildRing }
+
 export function buildPart(part: ToolPart): Float32Array {
-  return new Float32Array(
-    part.shape === "box" ? buildBox(part) : buildRod(part)
-  )
+  return new Float32Array(BUILDERS[part.shape](part))
 }

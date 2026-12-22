@@ -8,7 +8,12 @@ import {
 import { buildPart } from "./geometry"
 import { type Accent, MATERIALS } from "./materials"
 import { FRAGMENT_SHADER, VERTEX_SHADER } from "./shaders"
-import { TOOL_SHAPES, type ToolName, type ToolPart } from "./tool-parts"
+import {
+  TOOL_SHAPES,
+  type ToolName,
+  type ToolPart,
+  type ToolShape,
+} from "./tool-parts"
 
 type Mesh = { part: ToolPart; buffer: WebGLBuffer; vertexCount: number }
 export type ToolView = { tool: ToolName; accent: Accent; turn: number }
@@ -38,7 +43,8 @@ function createRenderer() {
   gl.enableVertexAttribArray(normal)
   const uniforms = {
     offset: gl.getUniformLocation(program, "offset"),
-    rotation: gl.getUniformLocation(program, "rotation"),
+    view: gl.getUniformLocation(program, "view"),
+    pose: gl.getUniformLocation(program, "pose"),
     frame: gl.getUniformLocation(program, "frame"),
     material: gl.getUniformLocation(program, "material"),
   }
@@ -58,8 +64,12 @@ function createRenderer() {
     return built
   }
 
-  function drawMesh({ part, buffer, vertexCount }: Mesh, view: ToolView) {
-    const { x = 0, y = 0, z = 0, roll = 0 } = part
+  function drawMesh(
+    { part, buffer, vertexCount }: Mesh,
+    view: ToolView,
+    lean: number
+  ) {
+    const { x = 0, y = 0, z = 0, roll = 0, yaw = 0 } = part
     const { red, green, blue, shine } =
       MATERIALS[part.material === "accent" ? view.accent : part.material]
     const stride = FLOATS_PER_VERTEX * BYTES_PER_FLOAT
@@ -84,10 +94,15 @@ function createRenderer() {
     )
     gl!.uniform3f(uniforms.offset, x, y, z)
     gl!.uniform3f(
-      uniforms.rotation,
+      uniforms.view,
       PITCH_DEGREES * RADIANS_PER_DEGREE,
       view.turn * RADIANS_PER_DEGREE,
-      roll * RADIANS_PER_DEGREE
+      lean * RADIANS_PER_DEGREE
+    )
+    gl!.uniform2f(
+      uniforms.pose,
+      roll * RADIANS_PER_DEGREE,
+      yaw * RADIANS_PER_DEGREE
     )
     gl!.uniform4f(uniforms.material, red, green, blue, shine)
     gl!.drawArrays(gl!.TRIANGLES, 0, vertexCount)
@@ -99,7 +114,7 @@ function createRenderer() {
     if (canvas.width < width) canvas.width = width
     if (canvas.height < height) canvas.height = height
 
-    const { extent } = TOOL_SHAPES[view.tool]
+    const { extent, lean = 0 }: ToolShape = TOOL_SHAPES[view.tool]
     const smallest = Math.min(width, height)
     gl.viewport(0, 0, width, height)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
@@ -108,7 +123,7 @@ function createRenderer() {
       (extent * width) / smallest,
       (extent * height) / smallest
     )
-    for (const mesh of getMeshes(view.tool)) drawMesh(mesh, view)
+    for (const mesh of getMeshes(view.tool)) drawMesh(mesh, view, lean)
 
     const context = target.getContext("2d")
     context?.clearRect(0, 0, width, height)

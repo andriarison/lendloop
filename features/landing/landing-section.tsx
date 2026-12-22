@@ -1,6 +1,10 @@
+"use client"
+
 import type { ReactNode } from "react"
 
-import styles from "./landing.module.css"
+import { trackScroll } from "@/lib/scroll-progress"
+
+import styles from "./scroll.module.css"
 
 type LandingSectionProps = { labelledBy?: string; children: ReactNode }
 
@@ -9,6 +13,7 @@ const CORNERS = ["left-0 -translate-x-1/2", "right-0 translate-x-1/2"]
 export function LandingSection({ labelledBy, children }: LandingSectionProps) {
   return (
     <section
+      ref={trackScroll}
       aria-labelledby={labelledBy}
       className="relative border-t py-20 sm:py-32"
     >
