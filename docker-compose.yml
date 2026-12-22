@@ -1,0 +1,27 @@
+x-n8n: &n8n
+  image: docker.n8n.io/n8nio/n8n:stable
+  env_file: n8n/.env
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - n8n_data:/home/node/.n8n
+    - ./n8n/setup.sh:/setup/setup.sh:ro,z
+    - ./n8n/workflows:/setup/workflows:ro,z
+
+services:
+  n8n-setup:
+    <<: *n8n
+    entrypoint: ["/bin/sh", "/setup/setup.sh"]
+    restart: "no"
+
+  n8n:
+    <<: *n8n
+    depends_on:
+      n8n-setup:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:5678:5678"
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
