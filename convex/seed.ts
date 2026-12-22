@@ -1,7 +1,7 @@
 import { v } from "convex/values"
 
 import { internalMutation, type MutationCtx } from "./_generated/server"
-import { MS_PER_DAY } from "./constants"
+import { MAX_ROWS_PER_QUERY, MS_PER_DAY } from "./constants"
 import type { Id } from "./_generated/dataModel"
 import { toIsoDate } from "./model/dates"
 import { fail } from "./model/errors"
@@ -34,6 +34,24 @@ const SEED_LENDERS = [
         condition: "good",
         description: "Hand crank, seven thickness settings.",
       },
+      {
+        name: "Stock pot",
+        category: "kitchen",
+        condition: "like_new",
+        description: "10 liters, with a lid. Works on induction.",
+      },
+      {
+        name: "Claw hammer",
+        category: "hand_tools",
+        condition: "good",
+        description: "450 g head, wooden handle.",
+      },
+      {
+        name: "Folding ladder",
+        category: "other",
+        condition: "good",
+        description: "Reaches 3 m. Folds to fit in a car.",
+      },
     ],
   },
   {
@@ -59,6 +77,24 @@ const SEED_LENDERS = [
         condition: "like_new",
         description: "Metric sockets from 8 to 24 mm.",
       },
+      {
+        name: "Hand saw",
+        category: "hand_tools",
+        condition: "good",
+        description: "50 cm blade for wood. Comes with a blade cover.",
+      },
+      {
+        name: "Garden shovel",
+        category: "garden",
+        condition: "fair",
+        description: "Solid, with a few scratches on the blade.",
+      },
+      {
+        name: "Camping lantern",
+        category: "camping",
+        condition: "like_new",
+        description: "Rechargeable. Lasts two nights on low.",
+      },
     ],
   },
 ] as const
@@ -74,14 +110,21 @@ async function seedLender(ctx: MutationCtx, lender: SeedLender) {
       q.eq("tokenIdentifier", tokenIdentifier)
     )
     .unique()
-  if (existing) return
+  const ownerId =
+    existing?._id ??
+    (await ctx.db.insert("users", {
+      ...profile,
+      tokenIdentifier,
+      role: "user",
+    }))
+  const ownedTools = await ctx.db
+    .query("tools")
+    .withIndex("by_owner_and_archived", (q) => q.eq("ownerId", ownerId))
+    .take(MAX_ROWS_PER_QUERY)
+  const ownedNames = new Set(ownedTools.map(({ name }) => name))
 
-  const ownerId = await ctx.db.insert("users", {
-    ...profile,
-    tokenIdentifier,
-    role: "user",
-  })
   for (const tool of tools) {
+    if (ownedNames.has(tool.name)) continue
     await ctx.db.insert("tools", { ...tool, ownerId, isArchived: false })
   }
 }

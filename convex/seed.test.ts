@@ -13,7 +13,7 @@ it("adds the sample tools and one overdue loan only once", async () => {
   await t.mutation(internal.seed.run, options)
 
   const tools = await borrower.query(api.tools.list, { today: TODAY })
-  expect(tools).toHaveLength(7)
+  expect(tools).toHaveLength(13)
   const loans = await borrower.query(api.loans.listMine, {})
   expect(loans).toHaveLength(1)
   expect(loans[0]).toMatchObject({ status: "approved", endDate: "2026-06-13" })

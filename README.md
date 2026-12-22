@@ -158,7 +158,7 @@ bun run seed
 bun run dev
 ```
 
-Open <http://localhost:3000>. The seed adds two fictional lenders and six tools.
+Open <http://localhost:3000>. The seed adds two fictional lenders and twelve tools.
 
 ### Test accounts
 
