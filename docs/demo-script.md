@@ -36,7 +36,7 @@ n8n answers `401` and logs no message.
 3. Start n8n again:
 
    ```bash
-   docker compose start n8n
+   docker compose up -d --no-deps n8n
    ```
 
 4. The notice changes to sent at the next retry, 15 seconds to 5 minutes later.
