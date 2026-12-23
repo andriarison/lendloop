@@ -46,6 +46,6 @@ next-env.d.ts
 /.clerk/
 /.n8n
 
-# installed by the Convex CLI, restored from skills-lock.json
-/.agents/skills/convex*
-/.claude/skills/convex*
+# local agent skills
+/.agents/
+/.claude/
