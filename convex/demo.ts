@@ -15,8 +15,6 @@ import {
   isRangeFree,
 } from "./model/loans"
 
-// Demo neighbors come from the seed. They follow the same rules as members, so
-// one person can try both sides of a loan.
 export const answerRequest = internalMutation({
   args: { loanId: v.id("loans") },
   returns: v.null(),

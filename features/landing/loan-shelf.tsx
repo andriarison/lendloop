@@ -4,7 +4,6 @@ import { ToolModel } from "@/features/tool-models/tool-model"
 
 import { SHELF_TURN } from "./constants"
 
-// Shows who has the tool: it crosses the shelf when a loan is approved.
 export function LoanShelf({ isLent }: { isLent: boolean }) {
   return (
     <div aria-hidden className="relative h-44 overflow-x-clip sm:h-52">

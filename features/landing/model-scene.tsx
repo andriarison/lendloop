@@ -12,7 +12,6 @@ type ModelSceneProps = Omit<ComponentProps<typeof ToolModel>, "className"> & {
   children: ReactNode
 }
 
-// A 3D object that stands behind the top edge of a panel.
 export function ModelScene({ className, children, ...model }: ModelSceneProps) {
   return (
     <div className={cn("flex flex-col items-center", className)}>

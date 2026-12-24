@@ -1,6 +1,5 @@
 import type { ToolPart } from "./tool-parts"
 
-// A quarter turn stands a rod up, with its end pointing at the ceiling.
 const upright = { shape: "rod", roll: 90 } as const
 const gripBox = { shape: "box", material: "charcoal" } as const
 const metalBox = { shape: "box", material: "metal" } as const

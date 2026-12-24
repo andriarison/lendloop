@@ -1,7 +1,6 @@
 import type { ToolPart } from "./tool-parts"
 
 const upright = { shape: "rod", roll: 90 } as const
-// Turns the flat end of a rod toward the viewer.
 const disc = { shape: "rod", yaw: 90 } as const
 const gripBox = { shape: "box", material: "charcoal" } as const
 const accentBox = { shape: "box", material: "accent" } as const

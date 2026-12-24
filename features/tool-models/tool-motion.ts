@@ -11,13 +11,11 @@ function getScrollTurn(canvas: HTMLCanvasElement) {
   return (HALF - progress) * MOTION.scrollDegrees
 }
 
-// An IntersectionObserver misses canvases inside scroll-animated panels.
 function isOnScreen(canvas: HTMLCanvasElement) {
   const { top, bottom } = canvas.getBoundingClientRect()
   return bottom > 0 && top < window.innerHeight
 }
 
-// Turns a tool toward its target angle, and stops drawing once it is there.
 export function startToolMotion(
   canvas: HTMLCanvasElement,
   { followsScroll, ...view }: ToolMotionOptions

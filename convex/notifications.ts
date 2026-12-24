@@ -30,8 +30,6 @@ const payloadValidator = v.object({
   recipient: v.object({ name: v.string(), email: v.string() }),
 })
 
-// Each attempt schedules the next one before sending, so a crashed send is
-// still retried. The next run stops as soon as delivery is confirmed.
 export const dispatch = internalMutation({
   args: notificationArgs,
   returns: v.null(),
