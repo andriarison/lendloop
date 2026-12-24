@@ -4,7 +4,8 @@ import { MAX_ROWS_PER_QUERY } from "./constants"
 import type { Doc } from "./_generated/dataModel"
 import { mutation, query, type QueryCtx } from "./_generated/server"
 import { requireUser } from "./model/auth"
-import { listBookedRanges } from "./model/loans"
+import { scheduleDemoRequest } from "./model/demo"
+import { findOpenLoanStatus, listBookedRanges } from "./model/loans"
 import {
   archiveTool,
   assertCanEdit,
@@ -26,6 +27,7 @@ const toolViewValidator = v.object({
   isMine: v.boolean(),
   isAvailable: v.boolean(),
   bookedRanges: v.array(v.object(dateRangeFields)),
+  myLoanStatus: v.union(v.literal("pending"), v.literal("approved"), v.null()),
 })
 
 async function describeAvailability(
@@ -56,6 +58,7 @@ async function toToolView(
     ownerName: owner?.name ?? "Unknown",
     isTrustedLender: owner?.isTrustedLender ?? false,
     isMine: tool.ownerId === user._id,
+    myLoanStatus: await findOpenLoanStatus(ctx, tool._id, user._id),
     ...(await describeAvailability(ctx, tool, today)),
   }
 }
@@ -120,11 +123,13 @@ export const create = mutation({
   returns: v.id("tools"),
   handler: async (ctx, input) => {
     const user = await requireUser(ctx)
-    return await ctx.db.insert("tools", {
+    const toolId = await ctx.db.insert("tools", {
       ...parseToolInput(input),
       ownerId: user._id,
       isArchived: false,
     })
+    await scheduleDemoRequest(ctx, toolId)
+    return toolId
   },
 })
 

@@ -9,10 +9,12 @@
  */
 
 import type * as constants from "../constants.js";
+import type * as demo from "../demo.js";
 import type * as http from "../http.js";
 import type * as loans from "../loans.js";
 import type * as model_auth from "../model/auth.js";
 import type * as model_dates from "../model/dates.js";
+import type * as model_demo from "../model/demo.js";
 import type * as model_errors from "../model/errors.js";
 import type * as model_loanViews from "../model/loanViews.js";
 import type * as model_loans from "../model/loans.js";
@@ -34,10 +36,12 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   constants: typeof constants;
+  demo: typeof demo;
   http: typeof http;
   loans: typeof loans;
   "model/auth": typeof model_auth;
   "model/dates": typeof model_dates;
+  "model/demo": typeof model_demo;
   "model/errors": typeof model_errors;
   "model/loanViews": typeof model_loanViews;
   "model/loans": typeof model_loans;

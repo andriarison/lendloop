@@ -1,7 +1,7 @@
 "use client"
 
 import { useMutation } from "convex/react"
-import { type FormEvent, useState } from "react"
+import { type ComponentProps, type FormEvent, useState } from "react"
 
 import { DescribedField, getDescriptionId } from "@/components/described-field"
 import { DialogForm } from "@/components/dialog-form"
@@ -21,10 +21,16 @@ import { useAsyncAction } from "@/hooks/use-async-action"
 import { getToday } from "@/lib/dates"
 
 type RequestLoanButtonProps = {
+  variant?: ComponentProps<typeof Button>["variant"]
+  children: string
   tool: { id: Id<"tools">; name: string; ownerName: string }
 }
 
-export function RequestLoanButton({ tool }: RequestLoanButtonProps) {
+export function RequestLoanButton({
+  tool,
+  variant,
+  children,
+}: RequestLoanButtonProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [startDate, setStartDate] = useState("")
   const requestLoan = useMutation(api.loans.request)
@@ -43,9 +49,11 @@ export function RequestLoanButton({ tool }: RequestLoanButtonProps) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
-        render={<Button aria-label={`Request to borrow ${tool.name}`} />}
+        render={
+          <Button variant={variant} aria-label={`${children}: ${tool.name}`} />
+        }
       >
-        Request to borrow
+        {children}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

@@ -31,6 +31,7 @@ export function IncomingRequests() {
       {loans && loans.length > 0 && (
         <LoanList
           loans={loans}
+          side="lender"
           describeParties={({ borrowerName }) => `Asked by ${borrowerName}`}
           renderActions={(loan) =>
             loan.status === "pending" || loan.status === "approved" ? (

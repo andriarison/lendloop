@@ -23,6 +23,7 @@ export const DEMO_TOOL: Tool = {
   isMine: false,
   isAvailable: true,
   bookedRanges: [],
+  myLoanStatus: null,
 }
 
 const DEMO_DATES = { startDate: "2026-06-12", endDate: "2026-06-14" }

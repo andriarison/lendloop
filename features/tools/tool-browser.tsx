@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/page-header"
 import { Button } from "@/components/ui/button"
 import { api } from "@/convex/_generated/api"
 import { useCurrentUser } from "@/features/auth/use-current-user"
-import { RequestLoanButton } from "@/features/loans/request-loan-button"
+import { BorrowActions } from "@/features/loans/borrow-actions"
 import { getToday } from "@/lib/dates"
 
 import { AddToolButton } from "./add-tool-button"
@@ -63,7 +63,7 @@ export function ToolBrowser() {
           tools={tools}
           renderActions={(tool) => (
             <>
-              {!tool.isMine && <RequestLoanButton tool={tool} />}
+              {!tool.isMine && <BorrowActions tool={tool} />}
               {user?.role === "admin" && <RemoveToolButton tool={tool} />}
             </>
           )}

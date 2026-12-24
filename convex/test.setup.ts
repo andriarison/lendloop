@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { convexTest } from "convex-test"
+import { convexTest, type TestConvex } from "convex-test"
 import { ConvexError } from "convex/values"
 import { afterEach, beforeEach, expect, vi } from "vitest"
 
@@ -40,6 +40,14 @@ export function freezeClock() {
   afterEach(() => {
     vi.useRealTimers()
   })
+}
+
+// Runs the functions that are due after `delay`, then the ones they schedule.
+export async function elapse(t: TestConvex<typeof schema>, delay = 1) {
+  for (const step of [delay, 1]) {
+    vi.advanceTimersByTime(step)
+    await t.finishInProgressScheduledFunctions()
+  }
 }
 
 export async function createNeighborhood() {
