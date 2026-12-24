@@ -26,6 +26,10 @@ const MS_PER_MINUTE = 60_000
 export const MS_PER_SECOND = 1000
 export const MS_PER_DAY = 86_400_000
 
+export const DEMO_ANSWER_DELAY_MS = 8 * MS_PER_SECOND
+export const DEMO_REQUEST_DELAY_MS = 12 * MS_PER_SECOND
+export const DEMO_LOAN_DAYS = 2
+
 export const WEBHOOK_TIMEOUT_MS = 10_000
 export const SIGNATURE_TOLERANCE_SECONDS = 300
 

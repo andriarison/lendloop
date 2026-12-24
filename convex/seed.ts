@@ -4,15 +4,15 @@ import { internalMutation, type MutationCtx } from "./_generated/server"
 import { MAX_ROWS_PER_QUERY, MS_PER_DAY } from "./constants"
 import type { Id } from "./_generated/dataModel"
 import { toIsoDate } from "./model/dates"
+import { findDemoNeighbor, getDemoToken } from "./model/demo"
 import { fail } from "./model/errors"
 
-const SEED_ISSUER = "seed"
 const OVERDUE_LOAN_START_DAYS_AGO = 9
 const OVERDUE_LOAN_END_DAYS_AGO = 2
 
 const SEED_LENDERS = [
   {
-    name: "Mia Laurent",
+    name: "Mia Laurent (demo)",
     email: "mia@example.com",
     isTrustedLender: true,
     tools: [
@@ -55,7 +55,7 @@ const SEED_LENDERS = [
     ],
   },
   {
-    name: "Noah Kim",
+    name: "Noah Kim (demo)",
     email: "noah@example.com",
     isTrustedLender: false,
     tools: [
@@ -103,18 +103,14 @@ type SeedLender = (typeof SEED_LENDERS)[number]
 
 async function seedLender(ctx: MutationCtx, lender: SeedLender) {
   const { tools, ...profile } = lender
-  const tokenIdentifier = `${SEED_ISSUER}|${profile.email}`
-  const existing = await ctx.db
-    .query("users")
-    .withIndex("by_token_identifier", (q) =>
-      q.eq("tokenIdentifier", tokenIdentifier)
-    )
-    .unique()
+  const existing = await findDemoNeighbor(ctx, profile.email)
+  if (existing)
+    await ctx.db.patch("users", existing._id, { name: profile.name })
   const ownerId =
     existing?._id ??
     (await ctx.db.insert("users", {
       ...profile,
-      tokenIdentifier,
+      tokenIdentifier: getDemoToken(profile.email),
       role: "user",
     }))
   const ownedTools = await ctx.db

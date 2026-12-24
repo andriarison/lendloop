@@ -1,11 +1,14 @@
-import type { TestConvex } from "convex-test"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { api, internal } from "./_generated/api"
 import { HTTP_STATUS, NOTIFICATION_RETRY_DELAYS_MS } from "./constants"
 import { readSignedBody } from "./model/signatures"
-import type schema from "./schema"
-import { createNeighborhood, NEXT_WEEK, freezeClock } from "./test.setup"
+import {
+  createNeighborhood,
+  elapse,
+  freezeClock,
+  NEXT_WEEK,
+} from "./test.setup"
 
 freezeClock()
 afterEach(() => vi.unstubAllGlobals())
@@ -26,14 +29,6 @@ const accept = async () => new Response(null, { status: HTTP_STATUS.ok })
 const crash = async () => new Response(null, { status: SERVER_ERROR })
 const refuseConnection = async () => {
   throw new TypeError("fetch failed")
-}
-
-// Runs the dispatch that is due after `delay`, then the send it schedules.
-async function elapse(t: TestConvex<typeof schema>, delay = 1) {
-  for (const step of [delay, 1]) {
-    vi.advanceTimersByTime(step)
-    await t.finishInProgressScheduledFunctions()
-  }
 }
 
 describe("notifying n8n", () => {
