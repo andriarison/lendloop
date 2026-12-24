@@ -37,6 +37,7 @@ export function MyRequests() {
       {loans && loans.length > 0 && (
         <LoanList
           loans={loans}
+          side="borrower"
           describeParties={({ lenderName }) => `Lent by ${lenderName}`}
         />
       )}

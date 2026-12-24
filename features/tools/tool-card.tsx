@@ -3,6 +3,7 @@ import {
   SealCheckIcon,
   UserIcon,
 } from "@phosphor-icons/react"
+import { cn } from "cn"
 import type { ReactNode } from "react"
 
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +18,31 @@ import {
 import { ToolStage } from "./tool-stage"
 
 type ToolCardProps = { tool: Tool; actions?: ReactNode }
+
+const LOAN_LABELS = { pending: "Requested", approved: "Approved" }
+
+function ToolBadge({ tool }: { tool: Tool }) {
+  const position = "absolute end-2 top-2"
+
+  if (tool.myLoanStatus) {
+    return <Badge className={position}>{LOAN_LABELS[tool.myLoanStatus]}</Badge>
+  }
+  return (
+    <Badge
+      variant="outline"
+      className={cn(position, "border-transparent bg-card")}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "size-1.5 rounded-full",
+          tool.isAvailable ? "bg-brand" : "border border-muted-foreground"
+        )}
+      />
+      {tool.isAvailable ? "Available" : "On loan"}
+    </Badge>
+  )
+}
 
 export function ToolCard({ tool, actions }: ToolCardProps) {
   const CategoryIcon = CATEGORY_ICONS[tool.category]
@@ -36,20 +62,7 @@ export function ToolCard({ tool, actions }: ToolCardProps) {
           className="py-3"
           modelClassName="size-36"
         />
-        <Badge
-          variant="outline"
-          className="absolute end-2 top-2 border-transparent bg-card"
-        >
-          <span
-            aria-hidden
-            className={
-              tool.isAvailable
-                ? "size-1.5 rounded-full bg-brand"
-                : "size-1.5 rounded-full border border-muted-foreground"
-            }
-          />
-          {tool.isAvailable ? "Available" : "On loan"}
-        </Badge>
+        <ToolBadge tool={tool} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-3">
         <div className="flex flex-col gap-1">

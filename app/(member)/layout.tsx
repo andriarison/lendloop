@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 
 import { ErrorBoundary } from "@/components/error-state"
 import { MemberGate } from "@/features/auth/member-gate"
+import { LoanAlerts } from "@/features/loans/loan-alerts"
 import { MemberNav } from "@/features/navigation/member-nav"
 
 export const metadata: Metadata = { robots: { index: false } }
@@ -15,7 +16,10 @@ export default function MemberLayout({ children }: { children: ReactNode }) {
       <MemberNav />
       <main className="flex flex-col gap-6">
         <ErrorBoundary title="Unable to load this page">
-          <MemberGate>{children}</MemberGate>
+          <MemberGate>
+            <LoanAlerts />
+            {children}
+          </MemberGate>
         </ErrorBoundary>
       </main>
     </div>

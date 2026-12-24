@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import { useCurrentUser } from "@/features/auth/use-current-user"
+import { PendingRequestsBadge } from "@/features/loans/pending-requests-badge"
 
+const INCOMING_HREF = "/incoming"
 const MEMBER_LINKS = [
   { href: "/tools", label: "Browse tools" },
   { href: "/listings", label: "My listings" },
   { href: "/requests", label: "My requests" },
-  { href: "/incoming", label: "Incoming requests" },
+  { href: INCOMING_HREF, label: "Incoming requests" },
 ]
 const ADMIN_LINK = { href: "/admin", label: "Admin" }
 
@@ -34,6 +36,7 @@ export function MemberNav() {
             }
           >
             {label}
+            {href === INCOMING_HREF && <PendingRequestsBadge />}
           </Button>
         )
       })}
