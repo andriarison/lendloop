@@ -162,12 +162,22 @@ Open <http://localhost:3000>. The seed adds two fictional lenders and twelve too
 
 ### Test accounts
 
-Sign up twice in the app, for example with `borrower+clerk_test@example.com` and `admin+clerk_test@example.com`. Clerk accepts the code `424242` for these test addresses in development. Then promote one account and give the other an overdue loan:
+One account per role lets you follow a loan from each side. Create these users in the Clerk dashboard of your development instance, or sign up in the app. Clerk accepts the code `424242` for these addresses and sends no email.
+
+| Address                           | Role     | Use it to                                  |
+| --------------------------------- | -------- | ------------------------------------------ |
+| `lender+clerk_test@example.com`   | Lender   | List a tool, answer requests, close a loan |
+| `borrower+clerk_test@example.com` | Borrower | Request a tool, receive a reminder         |
+| `admin+clerk_test@example.com`    | Admin    | View every loan, remove any tool           |
+
+Sign in once with each account, so that Convex knows it. Then promote the admin and give the borrower an overdue loan:
 
 ```bash
 bunx convex run users:setRole '{"email":"admin+clerk_test@example.com","role":"admin"}'
 bunx convex run seed:run '{"overdueBorrowerEmail":"borrower+clerk_test@example.com"}'
 ```
+
+Open each account in its own browser profile or private window to see both sides at once.
 
 ### Put it online
 
