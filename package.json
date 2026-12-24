@@ -19,7 +19,7 @@
     "lint:fix": "bun run lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "bun run --parallel format:check lint typecheck test"
