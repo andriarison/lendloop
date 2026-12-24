@@ -1,0 +1,1 @@
+export const SLOW_LOADING_DELAY_MS = 10_000
