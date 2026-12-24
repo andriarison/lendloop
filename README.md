@@ -149,7 +149,7 @@ Put the same two secrets and a third one, `N8N_ENCRYPTION_KEY`, in `n8n/.env`. T
 docker compose up
 ```
 
-A one-time service creates the credentials from `n8n/.env`, imports the three workflows and publishes them. Open <http://localhost:5678> to create the n8n owner account and see the executions.
+A one-time service creates the credentials from `n8n/.env`, imports the three workflows and publishes them. The first start can take a few minutes. Open <http://localhost:5678> to create the n8n owner account and see the executions.
 
 ### 5. Start the app
 
@@ -228,7 +228,8 @@ The tests run the real Convex functions in memory with `convex-test`, and the re
 - **Automated:** the tests above, plus format, lint, types and build in CI.
 - **Checked in a browser:** every page and journey, with the real components and Convex functions running in memory. The screenshots come from that setup.
 - **Checked by hand:** a real Clerk sign-in that reaches Convex.
-- **Not checked yet:** the workflows running inside n8n.
+- **Checked against a real n8n 3.7.5:** a fresh install, both workflows, the error workflow, refused signatures, a duplicate event, and an outage followed by a retry. The Convex functions ran in memory, and the reminder schedule was shortened.
+- **Not checked yet:** n8n together with a local Convex deployment and a signed-in browser.
 
 ## Security decisions
 

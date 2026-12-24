@@ -107,7 +107,7 @@
         "respondWith": "json",
         "responseBody": "{\"error\": \"invalid_signature\"}",
         "options": {
-          "responseCode": "401"
+          "responseCode": 401
         }
       }
     },
@@ -198,7 +198,7 @@
         "respondWith": "json",
         "responseBody": "{\"result\": \"delivered\"}",
         "options": {
-          "responseCode": "200"
+          "responseCode": 200
         }
       }
     },
@@ -212,7 +212,7 @@
         "respondWith": "json",
         "responseBody": "{\"result\": \"duplicate\"}",
         "options": {
-          "responseCode": "200"
+          "responseCode": 200
         }
       }
     }

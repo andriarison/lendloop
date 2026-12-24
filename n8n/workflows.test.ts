@@ -78,4 +78,11 @@ describe("exported workflows", () => {
       expect(call).toMatchObject({ retryOnFail: true, maxTries: 3 })
     }
   })
+
+  it("answers webhooks with numeric status codes", () => {
+    const codes = loanEvents.nodes
+      .filter(({ type }) => type === "n8n-nodes-base.respondToWebhook")
+      .map(({ parameters }) => parameters.options?.responseCode)
+    expect(codes).toEqual([401, 200, 200])
+  })
 })
