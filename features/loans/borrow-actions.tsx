@@ -3,11 +3,14 @@
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import type { Tool } from "@/features/tools/tool-options"
 
-import { RequestLoanButton } from "./request-loan-button"
+import { type RequestedTool, RequestLoanButton } from "./request-loan-button"
 
-export function BorrowActions({ tool }: { tool: Tool }) {
+type BorrowActionsProps = {
+  tool: RequestedTool & { myLoanStatus: "pending" | "approved" | null }
+}
+
+export function BorrowActions({ tool }: BorrowActionsProps) {
   if (!tool.myLoanStatus) {
     return <RequestLoanButton tool={tool}>Request to borrow</RequestLoanButton>
   }

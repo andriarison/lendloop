@@ -2,15 +2,12 @@
 
 import { cn } from "cn"
 
+import type { ToolCategory } from "@/convex/constants"
+import { ToolStage } from "@/features/tool-models/tool-stage"
 import { trackScroll } from "@/lib/scroll-progress"
 
 import styles from "./public-tool-card.module.css"
-import {
-  CATEGORY_ICONS,
-  CATEGORY_LABELS,
-  type ToolCategory,
-} from "./tool-options"
-import { ToolStage } from "./tool-stage"
+import { CATEGORY_ICONS, CATEGORY_LABELS } from "./tool-options"
 
 type PublicToolCardProps = { name: string; category: ToolCategory }
 

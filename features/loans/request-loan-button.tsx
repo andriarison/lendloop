@@ -20,10 +20,16 @@ import type { Id } from "@/convex/_generated/dataModel"
 import { useAsyncAction } from "@/hooks/use-async-action"
 import { getToday } from "@/lib/dates"
 
+export type RequestedTool = {
+  id: Id<"tools">
+  name: string
+  ownerName: string
+}
+
 type RequestLoanButtonProps = {
   variant?: ComponentProps<typeof Button>["variant"]
   children: string
-  tool: { id: Id<"tools">; name: string; ownerName: string }
+  tool: RequestedTool
 }
 
 export function RequestLoanButton({

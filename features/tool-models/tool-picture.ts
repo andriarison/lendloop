@@ -1,6 +1,6 @@
-import type { ToolName } from "@/features/tool-models/tool-parts"
+import type { ToolCategory } from "@/convex/constants"
 
-import type { ToolCategory } from "./tool-options"
+import type { ToolName } from "./tool-parts"
 
 const CATEGORY_MODELS: Record<ToolCategory, ToolName> = {
   power_tools: "drill",

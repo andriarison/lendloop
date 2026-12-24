@@ -10,10 +10,9 @@ import {
 import type { FunctionReturnType } from "convex/server"
 
 import type { api } from "@/convex/_generated/api"
-import { TOOL_CATEGORIES, TOOL_CONDITIONS } from "@/convex/constants"
+import type { TOOL_CONDITIONS, ToolCategory } from "@/convex/constants"
 
 export type Tool = FunctionReturnType<typeof api.tools.list>[number]
-export type ToolCategory = (typeof TOOL_CATEGORIES)[number]
 export type ToolCondition = (typeof TOOL_CONDITIONS)[number]
 
 export const CATEGORY_LABELS: Record<ToolCategory, string> = {

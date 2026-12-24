@@ -7,6 +7,8 @@ export const TOOL_CATEGORIES = [
   "other",
 ] as const
 
+export type ToolCategory = (typeof TOOL_CATEGORIES)[number]
+
 export const TOOL_CONDITIONS = ["like_new", "good", "fair"] as const
 
 export const LOAN_STATUSES = [

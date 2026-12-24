@@ -7,6 +7,7 @@ import { cn } from "cn"
 import type { ReactNode } from "react"
 
 import { Badge } from "@/components/ui/badge"
+import { ToolStage } from "@/features/tool-models/tool-stage"
 import { formatDateRange } from "@/lib/dates"
 
 import {
@@ -15,7 +16,6 @@ import {
   CONDITION_LABELS,
   type Tool,
 } from "./tool-options"
-import { ToolStage } from "./tool-stage"
 
 type ToolCardProps = { tool: Tool; actions?: ReactNode }
 

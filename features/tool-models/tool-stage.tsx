@@ -2,9 +2,9 @@
 
 import { cn } from "cn"
 
-import { ToolModel } from "@/features/tool-models/tool-model"
+import type { ToolCategory } from "@/convex/constants"
 
-import type { ToolCategory } from "./tool-options"
+import { ToolModel } from "./tool-model"
 import { getToolPicture } from "./tool-picture"
 import styles from "./tool-stage.module.css"
 
