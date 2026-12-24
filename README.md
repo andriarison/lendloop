@@ -247,7 +247,7 @@ The tests run the real Convex functions in memory with `convex-test`, and the re
 ### Verification status
 
 - **Automated:** the tests above, plus format, lint, types and build in CI.
-- **Checked in a browser:** every page and journey, with the real components and Convex functions running in memory. The screenshots come from that setup.
+- **Checked in a browser:** every page and journey, with the real components and Convex functions running in memory. The two member screenshots show the real components with sample data.
 - **Checked online:** a real Clerk sign-up that reaches Convex, and the public page.
 - **Checked in two browsers:** a borrower’s request with its live answer, and a lender’s listing with its live request and approval, against a cloud Convex deployment.
 - **Checked against a real n8n 3.7.5:** a fresh install, both workflows, the error workflow, refused signatures, a duplicate event, and an outage followed by a retry. The Convex functions ran in memory, and the reminder schedule was shortened.
