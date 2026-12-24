@@ -12,13 +12,13 @@ import {
   TOOL_CONDITIONS,
   TOOL_DESCRIPTION_MAX_LENGTH,
   TOOL_NAME_MAX_LENGTH,
+  type ToolCategory,
 } from "@/convex/constants"
 
 import {
   CATEGORY_LABELS,
   CONDITION_LABELS,
   type Tool,
-  type ToolCategory,
   type ToolCondition,
 } from "./tool-options"
 

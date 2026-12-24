@@ -15,7 +15,6 @@
   --rest-y: -14deg;
 }
 
-/* Two blank plates behind a card give it thickness. */
 .stack {
   position: relative;
   transform-style: preserve-3d;
@@ -36,7 +35,6 @@
   transform: translateZ(-3rem);
 }
 
-/* The week leans back, and booked days rise from it as blocks. */
 .week {
   transform: rotateX(42deg);
   transform-style: preserve-3d;
@@ -64,7 +62,6 @@
   --day-height: 2.5rem;
 }
 
-/* A bar covers the detail, then slides off it. */
 .uncovered {
   position: relative;
   margin-left: -0.25rem;

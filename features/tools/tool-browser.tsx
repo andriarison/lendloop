@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/empty-state"
 import { PageHeader } from "@/components/page-header"
 import { Button } from "@/components/ui/button"
 import { api } from "@/convex/_generated/api"
+import type { ToolCategory } from "@/convex/constants"
 import { useCurrentUser } from "@/features/auth/use-current-user"
 import { BorrowActions } from "@/features/loans/borrow-actions"
 import { getToday } from "@/lib/dates"
@@ -17,7 +18,7 @@ import { AddToolButton } from "./add-tool-button"
 import { CategoryFilter } from "./category-filter"
 import { RemoveToolButton } from "./remove-tool-button"
 import { ToolGrid } from "./tool-grid"
-import { CATEGORY_LABELS, type ToolCategory } from "./tool-options"
+import { CATEGORY_LABELS } from "./tool-options"
 
 export function ToolBrowser() {
   const [category, setCategory] = useState<ToolCategory | null>(null)

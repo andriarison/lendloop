@@ -60,7 +60,6 @@ export async function listBookedRanges(
     )
     .take(MAX_ROWS_PER_QUERY)
 
-  // An approved loan past its end date still holds the tool until it is returned.
   return loans.map(({ startDate, endDate }) => ({
     startDate,
     endDate: endDate < today ? today : endDate,

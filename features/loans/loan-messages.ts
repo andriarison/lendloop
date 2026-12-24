@@ -50,7 +50,6 @@ function describeAnswer({ status, lenderName, toolName }: Loan): string {
   return `${lenderName} got it back: ${toolName}`
 }
 
-// Compares two versions of a list, and describes what the other side did.
 export function describeLoanChanges(
   previous: Loan[],
   current: Loan[],

@@ -10,7 +10,6 @@ import {
 import { pushQuad, type Vertex } from "./mesh"
 import type { ToolPart } from "./tool-parts"
 
-// The arc is centered on the top of the ring, so half a ring makes an arch.
 export function buildRing({ width, height, arc = FULL_ARC_DEGREES }: ToolPart) {
   const radius = width * HALF
   const tube = height * HALF

@@ -7,7 +7,6 @@ import { internal } from "../_generated/api"
 import type { Doc, Id } from "../_generated/dataModel"
 import type { MutationCtx, QueryCtx } from "../_generated/server"
 
-// Clerk identities start with an https issuer, so no member can match this.
 const DEMO_ISSUER = "seed"
 
 export const DEMO_BORROWER_EMAIL = "noah@example.com"

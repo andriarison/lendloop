@@ -5,8 +5,6 @@ import { LANTERN, PLANT, SHOVEL, TENT, TRIMMER } from "./outdoor-parts"
 import { BELL, CLOCK, ENVELOPE, HOUSE, KEY, PADLOCK } from "./sign-parts"
 import { DRILL, HAMMER, LADDER, TOOLBOX } from "./workshop-parts"
 
-// A rod lies along its width, and its height is its diameter.
-// A ring stands upright, and its height is the thickness of its tube.
 export type ToolPart = {
   shape: "box" | "rod" | "ring"
   material: Material | "accent"
@@ -25,9 +23,7 @@ export type ToolPart = {
 
 export type ToolShape = {
   parts: ToolPart[]
-  // Half the height of the square that holds the tool at any angle.
   extent: number
-  // Degrees that a long tool leans, to fill that square.
   lean?: number
 }
 

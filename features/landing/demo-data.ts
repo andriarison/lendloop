@@ -89,7 +89,6 @@ const NOTICES_BY_STATUS: Record<Loan["status"], Notice["kind"][]> = {
   returned: ["loan_requested", "loan_approved", "loan_returned"],
 }
 
-// Starts today, so that an approved demo loan never reads as overdue.
 export function createDemoLoan(status: Loan["status"]): Loan {
   const lastDay = new Date(Date.now() + DEMO_LOAN_DAYS * MS_PER_DAY)
 

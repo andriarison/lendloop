@@ -132,7 +132,6 @@ function createRenderer() {
   }
 }
 
-// Browsers limit how many WebGL canvases a page can hold, so all tools share one.
 let sharedRenderer: ReturnType<typeof createRenderer> | undefined
 
 export function drawTool(target: HTMLCanvasElement, view: ToolView) {

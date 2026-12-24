@@ -1,9 +1,9 @@
 "use client"
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { TOOL_CATEGORIES } from "@/convex/constants"
+import { TOOL_CATEGORIES, type ToolCategory } from "@/convex/constants"
 
-import { CATEGORY_LABELS, type ToolCategory } from "./tool-options"
+import { CATEGORY_LABELS } from "./tool-options"
 
 const ALL_CATEGORIES = "all"
 

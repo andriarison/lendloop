@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next"
 
 import { SITE_URL } from "@/lib/site"
 
-// Private pages carry a noindex tag, which crawlers can only read if allowed in.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },

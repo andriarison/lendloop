@@ -1,7 +1,7 @@
 import { CalendarBlankIcon } from "@phosphor-icons/react"
 import type { ReactNode } from "react"
 
-import { ToolStage } from "@/features/tools/tool-stage"
+import { ToolStage } from "@/features/tool-models/tool-stage"
 import { formatDateRange, getToday } from "@/lib/dates"
 
 import { LoanActivity } from "./loan-activity"

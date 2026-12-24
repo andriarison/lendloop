@@ -16,7 +16,6 @@ function getBevel(...sizes: number[]) {
   return Math.min(MAX_BEVEL, Math.min(...sizes) * BEVEL_RATIO)
 }
 
-// Grid lines along one edge, packed into the rounded ends.
 function getEdgeStops(half: number, bevel: number) {
   const steps = Array.from(
     { length: BEVEL_STEPS + 1 },

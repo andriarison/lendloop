@@ -1,4 +1,3 @@
-/* `--progress` comes from trackScroll. Without it, everything is at rest. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal,
   .standUp,

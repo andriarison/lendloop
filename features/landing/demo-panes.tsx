@@ -13,7 +13,6 @@ import { DemoPane } from "./demo-pane"
 
 type DemoPanesProps = {
   loan: Loan | null
-  // Each action replaces its own button, so focus follows to the next one.
   shouldFocusNext: boolean
   onAct: (status: Loan["status"] | null) => void
 }

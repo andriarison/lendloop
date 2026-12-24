@@ -47,7 +47,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["components/ui/**", "hooks/use-mobile.ts"],
+    files: ["components/ui/**"],
     rules: {
       "max-lines": "off",
       "react-hooks/set-state-in-effect": "off",
