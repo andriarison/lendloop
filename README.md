@@ -160,6 +160,15 @@ bun run dev
 
 Open <http://localhost:3000>. The seed adds two fictional lenders and twelve tools.
 
+### Demo neighbors
+
+One person can try both sides of a loan. The seeded neighbors, marked "(demo)", act on their own:
+
+- They approve a request for their tools after 8 seconds, and confirm the return after the last day.
+- Noah asks for each tool that you list after 12 seconds, so you can answer as a lender.
+
+They use the same rules as members, in [`convex/demo.ts`](convex/demo.ts). Without the seed, nothing acts on its own.
+
 ### Test accounts
 
 One account per role lets you follow a loan from each side. Create these users in the Clerk dashboard of your development instance, or sign up in the app. Clerk accepts the code `424242` for these addresses and sends no email.

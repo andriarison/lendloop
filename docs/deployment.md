@@ -75,7 +75,7 @@ Production starts with no users and no tools.
    bunx convex run --prod users:setRole '{"email":"you@example.com","role":"admin"}'
    ```
 
-2. For a demo, add the fictional lenders and tools. Skip this for real neighbors:
+2. For a demo, add the fictional lenders and tools. They answer requests on their own, so skip this for real neighbors:
 
    ```bash
    bunx convex run --prod seed:run
