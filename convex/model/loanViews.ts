@@ -4,6 +4,7 @@ import { MAX_ACTIVITY_PER_LOAN } from "../constants"
 import type { Doc } from "../_generated/dataModel"
 import type { QueryCtx } from "../_generated/server"
 import {
+  categoryValidator,
   dateRangeFields,
   loanStatusValidator,
   notificationKindValidator,
@@ -33,6 +34,7 @@ export const loanViewValidator = v.object({
   id: v.id("loans"),
   status: loanStatusValidator,
   toolName: v.string(),
+  toolCategory: categoryValidator,
   lenderName: v.string(),
   borrowerName: v.string(),
   activity: v.array(activityValidator),
@@ -89,6 +91,7 @@ export async function toLoanView(
     startDate: loan.startDate,
     endDate: loan.endDate,
     toolName: tool?.name ?? UNKNOWN_NAME,
+    toolCategory: tool?.category ?? "other",
     lenderName: lender?.name ?? UNKNOWN_NAME,
     borrowerName: borrower?.name ?? UNKNOWN_NAME,
     activity,

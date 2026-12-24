@@ -32,7 +32,7 @@ export function CardGridSkeleton() {
           <span className="sr-only">Loading</span>
           <div aria-hidden className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PLACEHOLDERS.map((placeholder) => (
-              <Skeleton key={placeholder} className="h-40" />
+              <Skeleton key={placeholder} className="h-64 rounded-3xl" />
             ))}
           </div>
         </>

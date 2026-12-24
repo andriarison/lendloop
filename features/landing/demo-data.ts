@@ -34,6 +34,7 @@ const DEMO_LOAN: Loan = {
   id: "demo-loan" as Loan["id"],
   status: "pending",
   toolName: DEMO_TOOL.name,
+  toolCategory: DEMO_TOOL.category,
   lenderName: DEMO_TOOL.ownerName,
   borrowerName: "Theo",
   activity: [],

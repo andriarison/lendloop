@@ -1,0 +1,35 @@
+/* A round light and a contact shadow put the tool on a floor. */
+.stage {
+  background-image: radial-gradient(
+    ellipse 62% 58% at 50% 46%,
+    var(--card),
+    transparent
+  );
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: auto 28% 12%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 28%);
+  filter: blur(0.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model,
+  .stage::before {
+    transition: scale 250ms ease-out;
+  }
+
+  @media (hover: hover) {
+    [data-spin-area]:hover .model {
+      scale: 1.08;
+    }
+
+    [data-spin-area]:hover .stage::before {
+      scale: 0.85;
+    }
+  }
+}

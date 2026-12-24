@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { api } from "./_generated/api"
 import {
   createNeighborhood,
+  DRILL,
   expectRefusal,
   NEXT_WEEK,
   TODAY,
@@ -53,6 +54,19 @@ describe("requesting a loan", () => {
     await expectRefusal(requestLoan(today), "CONFLICT")
     await lender.mutation(api.loans.markReturned, { loanId })
     await expect(requestLoan(today)).resolves.toBeDefined()
+  })
+})
+
+describe("listing loans", () => {
+  it("shows the tool with its category to both sides", async () => {
+    const { lender, borrower, requestLoan } = await createNeighborhood()
+    await requestLoan()
+    const tool = { toolName: DRILL.name, toolCategory: DRILL.category }
+
+    const [asked] = await borrower.query(api.loans.listMine, {})
+    const [received] = await lender.query(api.loans.listIncoming, {})
+    expect(asked).toMatchObject(tool)
+    expect(received).toMatchObject(tool)
   })
 })
 
