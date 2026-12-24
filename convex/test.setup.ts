@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { convexTest, type TestConvex } from "convex-test"
 import { ConvexError } from "convex/values"
 import { afterEach, beforeEach, expect, vi } from "vitest"
