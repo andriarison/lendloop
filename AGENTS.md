@@ -23,7 +23,8 @@ There is no `src/` directory.
 - No magic numbers. Name them in a `constants.ts` file.
 - File names are kebab-case, except in `convex/`, where names must be valid identifiers.
 - Use the same word everywhere: tool, loan, lender, borrower, reminder, notification.
-- Comment only to explain a reason the code cannot show.
+- No comments in the code. Names and small functions explain it, and `README.md` holds the reasons behind a choice.
+- Features never import each other in a circle: `tools` → `loans` → `tool-models`.
 - Every Convex function declares `args` and `returns`.
 - Authorization lives in Convex. The UI hides actions but never protects them.
 - Identity comes from `ctx.auth`, never from an argument.
@@ -31,7 +32,7 @@ There is no `src/` directory.
 
 ## Commits and branches
 
-- Conventional Commits: `feat`, `fix`, `test`, `ci`, `docs`, `refactor`, `build`, `chore`.
+- Conventional Commits: `feat`, `fix`, `test`, `ci`, `docs`, `style`, `refactor`, `build`, `chore`.
 - Work on `preprod`. Open a pull request to `prod`, where CI must pass.
 - No AI attribution lines.
 

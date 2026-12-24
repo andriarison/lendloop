@@ -4,6 +4,8 @@
 
 LendLoop is a tool-lending board for a neighborhood. Neighbors list tools, ask to borrow them for a few days, and approve or decline requests. n8n sends the notifications and the overdue reminders.
 
+**Try it:** [lendloop.antoniornv.com](https://lendloop.antoniornv.com). Sign up with your email address, then request a tool. [Demo neighbors](#demo-neighbors) answer within seconds, so one person can try both sides of a loan.
+
 <p>
   <a href="https://nextjs.org"><img src="https://cdn.simpleicons.org/nextdotjs/000/fff" height="28" alt="Next.js"></a>&nbsp;&nbsp;
   <a href="https://www.typescriptlang.org"><img src="https://cdn.simpleicons.org/typescript" height="28" alt="TypeScript"></a>&nbsp;&nbsp;
@@ -246,7 +248,8 @@ The tests run the real Convex functions in memory with `convex-test`, and the re
 
 - **Automated:** the tests above, plus format, lint, types and build in CI.
 - **Checked in a browser:** every page and journey, with the real components and Convex functions running in memory. The screenshots come from that setup.
-- **Checked by hand:** a real Clerk sign-in that reaches Convex.
+- **Checked online:** a real Clerk sign-up that reaches Convex, and the public page.
+- **Checked in two browsers:** a borrower’s request with its live answer, and a lender’s listing with its live request and approval, against a cloud Convex deployment.
 - **Checked against a real n8n 3.7.5:** a fresh install, both workflows, the error workflow, refused signatures, a duplicate event, and an outage followed by a retry. The Convex functions ran in memory, and the reminder schedule was shortened.
 - **Not checked yet:** n8n together with a local Convex deployment and a signed-in browser.
 
@@ -254,6 +257,9 @@ The tests run the real Convex functions in memory with `convex-test`, and the re
 
 - **Convex decides, the interface only hides buttons.** Each function reads the identity from the verified token, never from an argument.
 - **Roles live in the database.** No public function changes a role. Promotion needs access to the Convex deployment.
+- **Pages never redirect to protect data.** They show a sign-in message, and Convex refuses the call. A server redirect could loop when the server and the browser disagree about a session.
+- **Demo neighbors cannot be impersonated.** Their identity starts with `seed`, and every Clerk identity starts with an `https` issuer.
+- **The build refuses an incomplete Clerk secret key**, because Clerk would treat everyone as signed out without an error.
 - **Admins cannot edit someone else’s listing.** They can remove it, which is what moderation needs.
 - **Each direction has its own secret.** A leaked secret exposes one direction only.
 - **Signatures cover the time, the path and the exact body** with HMAC-SHA256. A captured request cannot be sent to another endpoint, changed, or replayed after 5 minutes.
@@ -275,6 +281,7 @@ No email address is ever sent to the browser. A test checks this.
 ## Reliability
 
 - **Nothing is lost when n8n is down.** The loan is saved, and the app shows the notice as waiting. Convex tries 5 times. After about 2.5 hours, the app shows the notice as not sent.
+- **A crashed send is still retried.** Each attempt schedules the next one before it sends, and the next one stops if delivery is confirmed.
 - **Failed notices can be sent again:** `bunx convex run notifications:retryFailed`.
 - **Duplicate events are ignored.** Each notification has one ID, which n8n remembers.
 - **One reminder per loan per day.** Convex stores one record for each loan and date, so a second run records nothing new.
@@ -287,7 +294,7 @@ No email address is ever sent to the browser. A test checks this.
 - n8n remembers an event before it sends the message. If a real email node failed at that point, the retry would count as a duplicate.
 - Local n8n only runs reminders while the computer is on.
 - Days follow UTC, so a loan can become overdue a few hours early or late for some neighbors.
-- Only the lender can mark a loan as returned.
+- Only the lender can mark a loan as returned. A late tool stays booked until then.
 - Lists show the 200 most recent rows, without pagination.
 - A cloud Convex deployment cannot call n8n on `localhost`. Use local Convex, or a temporary tunnel such as `cloudflared tunnel --url http://localhost:5678`.
 
