@@ -14,7 +14,7 @@ function ActivityIcon({ entry }: { entry: LoanActivityEntry }) {
   if (isActivityWaiting(entry)) {
     return <ClockIcon aria-hidden className="shrink-0" />
   }
-  return <CheckCircleIcon aria-hidden className="shrink-0 text-primary" />
+  return <CheckCircleIcon aria-hidden className="shrink-0 text-brand" />
 }
 
 export function LoanActivity({ entries }: { entries: LoanActivityEntry[] }) {
